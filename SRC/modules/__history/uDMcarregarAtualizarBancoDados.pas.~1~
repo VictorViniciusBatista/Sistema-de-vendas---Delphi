@@ -1,0 +1,25 @@
+unit uDMcarregarAtualizarBancoDados;
+
+interface
+
+uses
+  System.SysUtils, System.Classes;
+
+type
+  TDMcarregarAtualizarBancoDados = class(TDataModule)
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMcarregarAtualizarBancoDados: TDMcarregarAtualizarBancoDados;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

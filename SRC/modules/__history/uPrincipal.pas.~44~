@@ -1,0 +1,157 @@
+unit uPrincipal;
+
+interface
+
+uses
+  // Bibliotecas da API Windows
+  Winapi.Windows, Winapi.Messages,
+  // Bibliotecas padrão do Delphi
+  System.SysUtils, System.Variants, System.Classes,
+  // Componentes visuais
+  Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  Vcl.Menus, Vcl.ExtCtrls,
+  // Unidade responsável pela tela de atualização do banco
+  uAtualizarDB;   // Necessário para que a procedure atualizarBancoDados funcione
+
+type
+  // Classe principal do formulário
+  TfPrincipal = class(TForm)
+    // Menu principal da aplicação
+    mmMenu: TMainMenu;
+    Cadastro1: TMenuItem;
+    Movimentao1: TMenuItem;
+    Relatrios1: TMenuItem;
+    Cliente1: TMenuItem;
+    N1: TMenuItem;
+    Categoria1: TMenuItem;
+    Produto1: TMenuItem;
+    N2: TMenuItem;
+    mnFechar: TMenuItem;
+    Vendas1: TMenuItem;
+    Clienters1: TMenuItem;
+    N3: TMenuItem;
+    Produto2: TMenuItem;
+    N4: TMenuItem;
+    Vendapordata1: TMenuItem;
+
+    // Painel de fundo da tela principal
+    pnlFundo: TPanel;
+
+    // Eventos dos menus e do formulário
+    procedure mnFecharClick(Sender: TObject);      // Fecha a aplicação
+    procedure Categoria1Click(Sender: TObject);    // Abre cadastro de categorias
+    procedure Cliente1Click(Sender: TObject);      // Abre cadastro de clientes
+    procedure Produto1Click(Sender: TObject);      // Abre cadastro de produtos
+    procedure FormCreate(Sender: TObject);         // Executado na criação do formulário
+    procedure Vendas1Click(Sender: TObject);       // Abre tela de vendas
+  private
+    // Procedure responsável por atualizar dados do banco
+    procedure atualizarBancoDados(aForm: TfAtualizarDB);
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fPrincipal: TfPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+uses
+  // Outras unidades utilizadas pelo sistema
+  uModelo, uCadCategoria, uCadCliente, uCadProduto, uDM,
+  uDMcarregarAtualizarBancoDados, uproVendas;
+
+{------------------------------------------------------------------------------
+  Procedure: atualizarBancoDados
+  Objetivo : Executa a atualização das tabelas principais do banco de dados
+             e marca os "checks" na tela de atualização.
+------------------------------------------------------------------------------}
+procedure TfPrincipal.atualizarBancoDados(aForm: TfAtualizarDB);
+begin
+  // Conexão inicial
+  aForm.ckConexao.Checked := true;
+  aForm.Refresh;
+
+  // Atualiza categorias
+  DMcarregarAtualizarBancoDados.quCategorias.ExecSQL;
+  aForm.ckCategoria.Checked := true;
+  aForm.Refresh;
+  Sleep(200);
+
+  // Atualiza produtos
+  DMcarregarAtualizarBancoDados.quProdutos.ExecSQL;
+  aForm.ckProduto.Checked := true;
+  aForm.Refresh;
+  Sleep(200);
+
+  // Atualiza clientes
+  DMcarregarAtualizarBancoDados.quCliente.ExecSQL;
+  aForm.ckCliente.Checked := true;
+  aForm.Refresh;
+  Sleep(200);
+
+  // Atualiza vendas
+  DMcarregarAtualizarBancoDados.quVendas.ExecSQL;
+  aForm.ckVendas.Checked := true;
+  aForm.Refresh;
+  Sleep(200);
+
+  // Atualiza itens de vendas
+  DMcarregarAtualizarBancoDados.quItensVendas.ExecSQL;
+  aForm.ckItensVendas.Checked := true;
+  aForm.Refresh;
+  Sleep(200);
+end;
+
+end.
+
+procedure TfPrincipal.Categoria1Click(Sender: TObject);
+begin
+  fCadCategoria := TfCadCategoria.Create(self);
+  fCadCategoria.ShowModal;
+  fCadCategoria.Release;
+//  TfModelo.Create(self);
+//  fModelo.ShowModal;
+end;
+
+procedure TfPrincipal.Cliente1Click(Sender: TObject);
+begin
+  fCadCliente := TfCadCliente.Create(self);
+  fCadCliente.ShowModal;
+  fCadCliente.Release;
+end;
+
+procedure TfPrincipal.FormCreate(Sender: TObject);
+begin
+  //Responsável por criar e chamar a tela atualizaDB
+  fAtualizarDB := TfAtualizarDB.Create(self);
+  fAtualizarDB.Show;
+  fAtualizarDB.Refresh;
+  atualizarBancoDados(fAtualizarDB);
+  fAtualizarDB.Free;
+
+end;
+
+procedure TfPrincipal.mnFecharClick(Sender: TObject);
+begin
+  Application.Terminate;
+end;
+
+procedure TfPrincipal.Produto1Click(Sender: TObject);
+begin
+  fCadProduto := TfCadProduto.Create(self);
+  fCadProduto.ShowModal;
+  fCadProduto.Release;
+end;
+
+procedure TfPrincipal.Vendas1Click(Sender: TObject);
+begin
+  fUproVendas := TfUproVendas.Create(self);
+  fUproVendas.ShowModal;
+  fUproVendas.Release;
+end;
+
+end.

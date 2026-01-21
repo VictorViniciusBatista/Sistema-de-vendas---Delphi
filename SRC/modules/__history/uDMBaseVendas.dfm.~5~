@@ -1,0 +1,67 @@
+object DataModule1: TDataModule1
+  OnCreate = DataModuleCreate
+  OnDestroy = DataModuleDestroy
+  Height = 199
+  Width = 479
+  object quCliente: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    Left = 32
+    Top = 24
+  end
+  object quProdutos: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    Left = 112
+    Top = 24
+  end
+  object clDTBaseTemporariaItensVendas: TClientDataSet
+    PersistDataPacket.Data = {
+      8F0000009619E0BD0100000018000000050000000000030000008F000970726F
+      6475746F494404000100000000000B6E6F6D6550726F6475746F010049000000
+      0100055749445448020002003C000A7175616E74696461646508000400000000
+      000D76616C6F72556E69746172696F08000400000000001176616C6F72546F74
+      616C50726F6475746F08000400000000000000}
+    Active = True
+    Aggregates = <>
+    Params = <>
+    Left = 336
+    Top = 32
+    object clDTBaseTemporariaItensVendasprodutoID: TIntegerField
+      FieldName = 'produtoID'
+    end
+    object clDTBaseTemporariaItensVendasnomeProduto: TStringField
+      FieldName = 'nomeProduto'
+      Size = 60
+    end
+    object clDTBaseTemporariaItensVendasquantidade: TFloatField
+      FieldName = 'quantidade'
+    end
+    object clDTBaseTemporariaItensVendasvalorUnitario: TFloatField
+      FieldName = 'valorUnitario'
+    end
+    object clDTBaseTemporariaItensVendasvalorTotalProduto: TFloatField
+      FieldName = 'valorTotalProduto'
+    end
+    object clDTBaseTemporariaItensVendasvalorTotalVenda: TAggregateField
+      FieldName = 'valorTotalVenda'
+      DisplayName = ''
+      Expression = 'SUM(valorTotalProduto)'
+    end
+  end
+  object dtCliente: TDataSource
+    DataSet = quCliente
+    Left = 24
+    Top = 88
+  end
+  object dtProdutos: TDataSource
+    DataSet = quProdutos
+    Left = 112
+    Top = 88
+  end
+  object dtItensVendas: TDataSource
+    DataSet = clDTBaseTemporariaItensVendas
+    Left = 344
+    Top = 96
+  end
+end

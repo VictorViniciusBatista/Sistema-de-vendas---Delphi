@@ -1,0 +1,31 @@
+object DMcarregarAtualizarBancoDados: TDMcarregarAtualizarBancoDados
+  Height = 395
+  Width = 640
+  object quCliente: TADOQuery
+    Parameters = <>
+    Left = 48
+    Top = 88
+  end
+  object dtCliente: TDataSource
+    Left = 48
+    Top = 152
+  end
+  object quProdutos: TADOQuery
+    Parameters = <>
+    Left = 136
+    Top = 88
+  end
+  object dtProdutos: TDataSource
+    Left = 136
+    Top = 160
+  end
+  object quItensVendas: TADOQuery
+    Parameters = <>
+    Left = 224
+    Top = 88
+  end
+  object dtItensVendas: TDataSource
+    Left = 224
+    Top = 160
+  end
+end

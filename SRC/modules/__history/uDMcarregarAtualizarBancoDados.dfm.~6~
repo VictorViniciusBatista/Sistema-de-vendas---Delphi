@@ -1,0 +1,75 @@
+object DMcarregarAtualizarBancoDados: TDMcarregarAtualizarBancoDados
+  Height = 211
+  Width = 461
+  object quCliente: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    SQL.Strings = (
+      
+        'SELECT id, nome, endereco, cidade, bairro, estado, cep, telefone' +
+        ', email, dataNascimento FROM clientes')
+    Left = 168
+    Top = 16
+  end
+  object dtCliente: TDataSource
+    DataSet = quCliente
+    Left = 168
+    Top = 96
+  end
+  object quProdutos: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    SQL.Strings = (
+      
+        'SELECT id, nome, descricao, valor, quantidade, categoriasID FROM' +
+        ' produtos')
+    Left = 240
+    Top = 16
+  end
+  object dtProdutos: TDataSource
+    DataSet = quProdutos
+    Left = 248
+    Top = 88
+  end
+  object quItensVendas: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    SQL.Strings = (
+      
+        'SELECT id, produtoID, valorUnitario, quantidade, totalProduto FR' +
+        'OM vendasItens')
+    Left = 328
+    Top = 24
+  end
+  object dtItensVendas: TDataSource
+    DataSet = quItensVendas
+    Left = 328
+    Top = 96
+  end
+  object quCategorias: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    SQL.Strings = (
+      'SELECT id, descricao FROM categorias')
+    Left = 96
+    Top = 16
+  end
+  object dtCategorias: TDataSource
+    DataSet = quCategorias
+    Left = 96
+    Top = 96
+  end
+  object quVendas: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    SQL.Strings = (
+      'SELECT id, clienteID, dataVenda, totalVenda FROM vendas')
+    Left = 24
+    Top = 24
+  end
+  object dtVendas: TDataSource
+    DataSet = quVendas
+    Left = 24
+    Top = 96
+  end
+end

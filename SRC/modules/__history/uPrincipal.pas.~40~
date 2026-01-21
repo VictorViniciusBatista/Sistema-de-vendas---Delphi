@@ -1,0 +1,129 @@
+unit uPrincipal;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.Menus, Vcl.ExtCtrls, uAtualizarDB ;    // atualizarDB para que a procedure funcione
+
+type
+  TfPrincipal = class(TForm)
+    mmMenu: TMainMenu;
+    Cadastro1: TMenuItem;
+    Movimentao1: TMenuItem;
+    Relatrios1: TMenuItem;
+    Cliente1: TMenuItem;
+    N1: TMenuItem;
+    Categoria1: TMenuItem;
+    Produto1: TMenuItem;
+    N2: TMenuItem;
+    mnFechar: TMenuItem;
+    Vendas1: TMenuItem;
+    Clienters1: TMenuItem;
+    N3: TMenuItem;
+    Produto2: TMenuItem;
+    N4: TMenuItem;
+    Vendapordata1: TMenuItem;
+    Panel1: TPanel;
+    procedure mnFecharClick(Sender: TObject);
+    procedure Categoria1Click(Sender: TObject);
+    procedure Cliente1Click(Sender: TObject);
+    procedure Produto1Click(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure Vendas1Click(Sender: TObject);
+  private
+    procedure atualizarBancoDados(aForm:TfAtualizarDB);  // procedure para atualizarDB
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fPrincipal: TfPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+uses uModelo, uCadCategoria, uCadCliente, uCadProduto, uDM,
+  uDMcarregarAtualizarBancoDados, uproVendas;
+
+procedure TfPrincipal.atualizarBancoDados(aForm: TfAtualizarDB);
+begin
+  // responsável por dar check na tela atualizarDB primeira tela do projeto
+  aForm.ckConexao.Checked := true;
+  aForm.Refresh;
+
+  DMcarregarAtualizarBancoDados.quCategorias.ExecSQL;
+  aForm.ckCategoria.Checked := true;
+  aForm.Refresh;
+  Sleep(500);
+
+  DMcarregarAtualizarBancoDados.quProdutos.ExecSQL;
+  aForm.ckProduto.Checked := true;
+  aForm.Refresh;
+  sleep(500);
+
+  DMcarregarAtualizarBancoDados.quCliente.ExecSQL;
+  aForm.ckCliente.Checked := true;
+  aForm.Refresh;
+  Sleep(500);
+
+  DMcarregarAtualizarBancoDados.quVendas.ExecSQL;
+  aForm.ckVendas.Checked := true;
+  aForm.Refresh;
+  Sleep(500);
+
+  DMcarregarAtualizarBancoDados.quItensVendas.ExecSQL;
+  aForm.ckItensVendas.Checked := true;
+  aForm.Refresh;
+  Sleep(500);
+end;
+
+procedure TfPrincipal.Categoria1Click(Sender: TObject);
+begin
+  fCadCategoria := TfCadCategoria.Create(self);
+  fCadCategoria.ShowModal;
+  fCadCategoria.Release;
+//  TfModelo.Create(self);
+//  fModelo.ShowModal;
+end;
+
+procedure TfPrincipal.Cliente1Click(Sender: TObject);
+begin
+  fCadCliente := TfCadCliente.Create(self);
+  fCadCliente.ShowModal;
+  fCadCliente.Release;
+end;
+
+procedure TfPrincipal.FormCreate(Sender: TObject);
+begin
+  //Responsável por criar e chamar a tela atualizaDB
+  fAtualizarDB := TfAtualizarDB.Create(self);
+  fAtualizarDB.Show;
+  fAtualizarDB.Refresh;
+  atualizarBancoDados(fAtualizarDB);
+  fAtualizarDB.Free;
+
+end;
+
+procedure TfPrincipal.mnFecharClick(Sender: TObject);
+begin
+  Application.Terminate;
+end;
+
+procedure TfPrincipal.Produto1Click(Sender: TObject);
+begin
+  fCadProduto := TfCadProduto.Create(self);
+  fCadProduto.ShowModal;
+  fCadProduto.Release;
+end;
+
+procedure TfPrincipal.Vendas1Click(Sender: TObject);
+begin
+ // fUproVendas := TfUproVendas.Create(self);
+  //fUproVendas.ShowModal;
+  //fUproVendas.Release;
+end;
+
+end.

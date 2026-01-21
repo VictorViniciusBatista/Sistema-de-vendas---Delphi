@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/09/03 13:20:25.000.463,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/09/03 13:52:39.000.966,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/09/03 13:54:17.000.370,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/09/03 13:57:33.000.706,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/10/31 13:27:59.000.714,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2025/11/19 10:32:55.000.710,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 13:46:57.000.164,=C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 13:49:27.000.450,C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uPrincipal.dfm</Transaction>
+    <Transaction>2026/01/05 13:49:27.000.450,C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Unit1.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uPrincipal.pas</Transaction>
+    <Transaction>2026/01/05 13:49:40.000.763,C:\Users\Ti\Documents\Embarcadero\Studio\Projects\Project1.dproj=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\vendas.dproj</Transaction>
+    <Transaction>2026/01/05 13:57:35.000.429,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 13:58:02.000.217,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uDM.pas</Transaction>
+    <Transaction>2026/01/05 13:58:02.000.217,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uDM.dfm</Transaction>
+    <Transaction>2026/01/05 14:03:32.000.376,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 14:04:23.000.867,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uModelo.pas</Transaction>
+    <Transaction>2026/01/05 14:04:23.000.867,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uModelo.dfm</Transaction>
+    <Transaction>2026/01/05 14:56:50.000.467,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 15:11:22.000.338,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 15:11:49.000.205,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uCadCategoria.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/05 15:11:49.000.205,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uCadCategoria.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm</Transaction>
+    <Transaction>2026/01/06 09:49:28.000.416,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/06 09:50:27.000.110,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uCadCliente.dfm</Transaction>
+    <Transaction>2026/01/06 09:50:27.000.110,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uCadCliente.pas</Transaction>
+    <Transaction>2026/01/07 09:13:54.000.681,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/07 09:14:46.000.634,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uCadProduto.dfm</Transaction>
+    <Transaction>2026/01/07 09:14:46.000.634,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uCadProduto.pas</Transaction>
+    <Transaction>2026/01/08 08:31:25.000.316,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 08:32:04.000.951,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uAtualizarDB.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 08:32:04.000.951,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uAtualizarDB.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm</Transaction>
+    <Transaction>2026/01/08 09:18:48.000.743,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 09:19:29.000.196,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uDMcarregarAtualizarBancoDados.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 09:19:29.000.196,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uDMcarregarAtualizarBancoDados.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm</Transaction>
+    <Transaction>2026/01/08 11:12:58.000.992,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 11:13:52.000.568,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 11:14:16.000.604,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 11:15:06.000.263,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uDMBaseVendas.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm</Transaction>
+    <Transaction>2026/01/08 11:15:06.000.263,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\modules\uDMBaseVendas.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 11:34:37.000.504,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/08 11:35:22.000.113,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uproVendas.dfm=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.dfm</Transaction>
+    <Transaction>2026/01/08 11:35:22.000.113,C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\SRC\view\uproVendas.pas=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+    <Transaction>2026/01/14 09:33:14.000.752,=C:\Users\Ti\Desktop\Programas\Delphi - Udemy\Vendas\Unit1.pas</Transaction>
+  </Transactions>
+</BorlandProject>

@@ -1,0 +1,42 @@
+unit uDMBaseVendas;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, Data.DB, Datasnap.DBClient, Data.Win.ADODB;
+
+type
+  TDataModule1 = class(TDataModule)
+    quCliente: TADOQuery;
+    quProdutos: TADOQuery;
+    clDTBaseTemporariaItensVendas: TClientDataSet;
+    dtCliente: TDataSource;
+    dtProdutos: TDataSource;
+    dtItensVendas: TDataSource;
+    procedure DataModuleCreate(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DataModule1: TDataModule1;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses uDM;
+
+{$R *.dfm}
+
+procedure TDataModule1.DataModuleCreate(Sender: TObject);
+begin
+  clDTBaseTemporariaItensVendas.CreateDataSet;
+  quCliente.Open;
+  quProdutos.Open;
+
+end;
+
+end.
