@@ -1,6 +1,7 @@
 object fCadProduto: TfCadProduto
   Left = 0
   Top = 0
+  BorderIcons = [biSystemMenu]
   Caption = 'Cadastro de Produtos'
   ClientHeight = 649
   ClientWidth = 1102
@@ -23,7 +24,6 @@ object fCadProduto: TfCadProduto
     Color = clWhite
     ParentBackground = False
     TabOrder = 0
-    ExplicitTop = 474
     object btnNavegador: TDBNavigator
       Left = 579
       Top = 27
@@ -43,7 +43,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 1
-      ExplicitLeft = 8
     end
     object pnlBTnNovo: TPanel
       Left = 3
@@ -59,9 +58,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 2
-      ExplicitLeft = 8
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnNovo: TSpeedButton
         Left = 1
         Top = 1
@@ -1637,9 +1633,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 3
-      ExplicitLeft = 141
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnAlterar: TSpeedButton
         Left = 1
         Top = 1
@@ -3210,8 +3203,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 4
-      ExplicitLeft = 125
-      ExplicitTop = 2
     end
     object pnlEspaco2: TPanel
       Left = 266
@@ -3223,9 +3214,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 5
-      ExplicitLeft = 271
-      ExplicitTop = 5
-      ExplicitHeight = 167
     end
     object pnlBtnCancelar: TPanel
       Left = 269
@@ -3241,9 +3229,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 6
-      ExplicitLeft = 274
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnCancelar: TSpeedButton
         Left = 1
         Top = 1
@@ -4804,7 +4789,7 @@ object fCadProduto: TfCadProduto
         ExplicitHeight = 165
       end
     end
-    object Panel1: TPanel
+    object pnlEspaco4: TPanel
       Left = 399
       Top = 0
       Width = 3
@@ -4814,9 +4799,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 7
-      ExplicitLeft = 404
-      ExplicitTop = 5
-      ExplicitHeight = 167
     end
     object pnlBtnGravar: TPanel
       Left = 402
@@ -4832,9 +4814,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 8
-      ExplicitLeft = 407
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnGravar: TSpeedButton
         Left = 1
         Top = 1
@@ -6410,9 +6389,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 9
-      ExplicitLeft = 967
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnFechar: TSpeedButton
         Left = 1
         Top = 0
@@ -7981,11 +7957,9 @@ object fCadProduto: TfCadProduto
     Top = 0
     Width = 1102
     Height = 472
-    ActivePage = pgListagem
+    ActivePage = pgManutencao
     Align = alClient
     TabOrder = 1
-    ExplicitWidth = 840
-    ExplicitHeight = 374
     object pgListagem: TTabSheet
       Caption = 'Listagem'
       object dgLista: TDBGrid
@@ -8028,8 +8002,8 @@ object fCadProduto: TfCadProduto
         ParentFont = False
         TabOrder = 1
         object lblCampoPesquisa: TLabel
-          Left = 12
-          Top = 10
+          Left = 18
+          Top = 7
           Width = 109
           Height = 17
           Caption = 'Pesquisar por ID'
@@ -8303,26 +8277,26 @@ object fCadProduto: TfCadProduto
       object lblID: TLabel
         Left = 24
         Top = 13
-        Width = 12
-        Height = 16
+        Width = 14
+        Height = 17
         Caption = 'ID'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Tahoma'
+        Font.Height = -15
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
       end
       object lblNome: TLabel
         Left = 24
         Top = 71
-        Width = 38
-        Height = 16
+        Width = 43
+        Height = 17
         Caption = 'Nome:'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Tahoma'
+        Font.Height = -15
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
       end
@@ -8434,34 +8408,34 @@ object fCadProduto: TfCadProduto
         OnClick = btnLimpaClick
       end
       object lblDescricao: TLabel
-        Left = 24
-        Top = 123
-        Width = 60
-        Height = 16
+        Left = 23
+        Top = 187
+        Width = 71
+        Height = 17
         Caption = 'Descri'#231#227'o:'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Tahoma'
+        Font.Height = -15
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
       end
       object lblCategoria: TLabel
-        Left = 584
-        Top = 71
-        Width = 60
-        Height = 16
+        Left = 25
+        Top = 126
+        Width = 67
+        Height = 17
         Caption = 'Categoria:'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Tahoma'
+        Font.Height = -15
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
       end
       object btnLimpaCep: TSpeedButton
-        Left = 790
-        Top = 89
+        Left = 501
+        Top = 147
         Width = 32
         Height = 32
         Flat = True
@@ -8568,33 +8542,33 @@ object fCadProduto: TfCadProduto
       end
       object lblValor: TLabel
         Left = 24
-        Top = 275
-        Width = 35
-        Height = 16
+        Top = 374
+        Width = 36
+        Height = 17
         Caption = 'Valor:'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Tahoma'
+        Font.Height = -15
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
       end
       object lblQuantidade: TLabel
-        Left = 200
-        Top = 275
-        Width = 70
-        Height = 16
+        Left = 201
+        Top = 374
+        Width = 79
+        Height = 17
         Caption = 'Quantidade:'
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Tahoma'
+        Font.Height = -15
+        Font.Name = 'Arial'
         Font.Style = []
         ParentFont = False
       end
       object btnLimpValor: TSpeedButton
-        Left = 152
-        Top = 292
+        Left = 151
+        Top = 391
         Width = 32
         Height = 32
         Flat = True
@@ -8700,8 +8674,8 @@ object fCadProduto: TfCadProduto
         OnClick = btnLimpValorClick
       end
       object btnLimpQuantidade: TSpeedButton
-        Left = 328
-        Top = 291
+        Left = 327
+        Top = 391
         Width = 32
         Height = 32
         Flat = True
@@ -8807,8 +8781,8 @@ object fCadProduto: TfCadProduto
         OnClick = btnLimpQuantidadeClick
       end
       object edtLimpaDescricao: TSpeedButton
-        Left = 790
-        Top = 145
+        Left = 501
+        Top = 209
         Width = 32
         Height = 32
         Flat = True
@@ -8916,47 +8890,83 @@ object fCadProduto: TfCadProduto
         Left = 24
         Top = 35
         Width = 121
-        Height = 23
+        Height = 24
         Enabled = False
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 0
       end
       object edtNome: TEdit
         Left = 25
         Top = 93
         Width = 470
-        Height = 23
+        Height = 24
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 1
       end
       object cbCategoria: TComboBox
-        Left = 585
-        Top = 93
-        Width = 199
-        Height = 23
+        Left = 25
+        Top = 149
+        Width = 470
+        Height = 24
         Style = csDropDownList
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 2
       end
       object mmDescricao: TMemo
-        Left = 25
-        Top = 145
-        Width = 759
-        Height = 112
+        Left = 24
+        Top = 209
+        Width = 471
+        Height = 144
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
         Lines.Strings = (
           '')
+        ParentFont = False
         TabOrder = 3
       end
       object edtValor: TCurrencyEdit
         Left = 25
-        Top = 297
-        Width = 121
-        Height = 23
+        Top = 397
+        Width = 120
+        Height = 24
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 4
       end
       object edtQuantidade: TCurrencyEdit
         Left = 201
-        Top = 297
-        Width = 121
-        Height = 23
+        Top = 397
+        Width = 120
+        Height = 24
         DisplayFormat = '0.00;-,0.00'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        ParentFont = False
         TabOrder = 5
       end
     end

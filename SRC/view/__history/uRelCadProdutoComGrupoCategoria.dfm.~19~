@@ -12,7 +12,7 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
   Font.Style = []
   TextHeight = 15
   object Relatorio: TRLReport
-    Left = 7
+    Left = 8
     Top = 8
     Width = 794
     Height = 1123
@@ -52,7 +52,7 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
     end
     object Rodape: TRLBand
       Left = 38
-      Top = 217
+      Top = 233
       Width = 718
       Height = 36
       BandType = btFooter
@@ -117,71 +117,57 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
         Pen.Width = 2
       end
     end
-    object BandaDoGrupo: TRLGroup
+    object bandaDoGrupo: TRLGroup
       Left = 38
       Top = 93
       Width = 718
-      Height = 124
-      DataFields = 'categoriaId'
-      Degrade.OppositeColor = clSilver
-      FooterMeasuring = fmBeforeDetail
-      object RLBand2: TRLBand
+      Height = 140
+      DataFields = 'categoriaID'
+      object RLBand1: TRLBand
         Left = 0
         Top = 0
         Width = 718
-        Height = 25
+        Height = 23
         BandType = btHeader
         Color = clSilver
         ParentColor = False
         Transparent = False
-        object RLDBText6: TRLDBText
-          Left = 149
-          Top = 5
-          Width = 128
+        object RLLabel8: TRLLabel
+          Left = 21
+          Top = 3
+          Width = 87
           Height = 16
-          DataField = 'DescricaoCategoria'
+          Caption = 'Categoria ID:'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           ParentFont = False
-          Text = ''
-          Transparent = False
         end
         object RLDBText5: TRLDBText
-          Left = 67
-          Top = 5
-          Width = 76
+          Left = 99
+          Top = 3
+          Width = 25
           Height = 16
           Alignment = taRightJustify
-          DataField = 'categoriaId'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
+          DataField = 'categoriaID'
+          DataSource = dtProdutoGrupo
+          Text = ''
+        end
+        object RLDBText6: TRLDBText
+          Left = 136
+          Top = 4
+          Width = 74
+          Height = 16
+          DataField = 'descricao_1'
+          DataSource = dtProdutoGrupo
           Text = ''
           Transparent = False
         end
-        object RLLabel8: TRLLabel
-          Left = 3
-          Top = 5
-          Width = 70
-          Height = 16
-          Caption = 'Categoria:'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
-          Transparent = False
-        end
-        object RLLabel11: TRLLabel
-          Left = 142
-          Top = 3
+        object RLLabel9: TRLLabel
+          Left = 126
+          Top = 2
           Width = 8
           Height = 16
           Caption = '-'
@@ -191,186 +177,182 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           ParentFont = False
-          Transparent = False
-        end
-      end
-      object RegistrosDB: TRLBand
-        Left = 0
-        Top = 46
-        Width = 718
-        Height = 20
-        object RLDBText1: TRLDBText
-          Left = 9
-          Top = 1
-          Width = 57
-          Height = 16
-          DataField = 'produtoId'
-          DataSource = dtProdutoGrupo
-          Text = ''
-        end
-        object RLDBText2: TRLDBText
-          Left = 105
-          Top = 1
-          Width = 36
-          Height = 16
-          DataField = 'Nome'
-          DataSource = dtProdutoGrupo
-          Text = ''
-        end
-        object RLDBText3: TRLDBText
-          Left = 685
-          Top = 1
-          Width = 30
-          Height = 16
-          Alignment = taRightJustify
-          DataField = 'Valor'
-          DataSource = dtProdutoGrupo
-          Text = ''
-        end
-        object RLDBText4: TRLDBText
-          Left = 554
-          Top = 1
-          Width = 67
-          Height = 16
-          Alignment = taRightJustify
-          DataField = 'Quantidade'
-          DataSource = dtProdutoGrupo
-          Text = ''
-        end
-      end
-      object RLBand1: TRLBand
-        Left = 0
-        Top = 66
-        Width = 718
-        Height = 55
-        BandType = btSummary
-        Color = clWhite
-        ParentColor = False
-        Transparent = False
-        object RLDBResult1: TRLDBResult
-          Left = 611
-          Top = 14
-          Width = 106
-          Height = 16
-          Alignment = taRightJustify
-          DataField = 'Quantidade'
-          DataSource = dtProdutoGrupo
-          Info = riSum
-          Text = ''
-          Transparent = False
-        end
-        object RLDBResult2: TRLDBResult
-          Left = 628
-          Top = 34
-          Width = 88
-          Height = 16
-          Alignment = taRightJustify
-          DataField = 'Valor'
-          DataSource = dtProdutoGrupo
-          Info = riAverage
-          Text = ''
-          Transparent = False
-        end
-        object RLLabel9: TRLLabel
-          Left = 363
-          Top = 14
-          Width = 223
-          Height = 16
-          Caption = 'Quantidade Estoque por Categoria'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
-          Transparent = False
-        end
-        object RLLabel10: TRLLabel
-          Left = 394
-          Top = 34
-          Width = 192
-          Height = 16
-          Caption = 'M'#233'dia de Valor por Categoria'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
-          Transparent = False
-        end
-        object RLDraw3: TRLDraw
-          Left = 344
-          Top = 6
-          Width = 371
-          Height = 7
-          DrawKind = dkLine
         end
       end
       object RLBand3: TRLBand
         Left = 0
-        Top = 25
+        Top = 23
         Width = 718
-        Height = 21
+        Height = 16
         BandType = btColumnHeader
-        Color = clInfoBk
-        ParentColor = False
-        Transparent = False
-        object RLLabel4: TRLLabel
-          Left = 9
+        object RLPanel1: TRLPanel
+          Left = 0
           Top = 0
-          Width = 49
+          Width = 718
           Height = 16
-          Caption = 'C'#243'digo'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
+          Align = faClient
+          Color = clInfoBk
+          ParentColor = False
           Transparent = False
+          object RLLabel4: TRLLabel
+            Left = 21
+            Top = 1
+            Width = 71
+            Height = 16
+            Caption = 'Produto ID'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -13
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object RLLabel5: TRLLabel
+            Left = 131
+            Top = 1
+            Width = 41
+            Height = 16
+            Caption = 'Nome'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -13
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object RLLabel6: TRLLabel
+            Left = 417
+            Top = 1
+            Width = 115
+            Height = 16
+            Caption = 'Saldo no estoque'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -13
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
+          object RLLabel7: TRLLabel
+            Left = 626
+            Top = 1
+            Width = 38
+            Height = 16
+            Alignment = taRightJustify
+            Caption = 'Valor'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -13
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+            ParentFont = False
+          end
         end
-        object RLLabel5: TRLLabel
-          Left = 102
-          Top = -1
-          Width = 41
+      end
+      object RLBand4: TRLBand
+        Left = 0
+        Top = 39
+        Width = 718
+        Height = 26
+        object RLDBText1: TRLDBText
+          Left = 54
+          Top = 6
+          Width = 14
           Height = 16
-          Caption = 'Nome'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
-          Transparent = False
+          DataField = 'id'
+          DataSource = dtProdutoGrupo
+          Text = ''
         end
-        object RLLabel6: TRLLabel
-          Left = 488
-          Top = 0
-          Width = 132
+        object RLDBText2: TRLDBText
+          Left = 131
+          Top = 3
+          Width = 36
           Height = 16
-          Caption = 'Quantidade Estoque'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          ParentFont = False
-          Transparent = False
+          DataField = 'nome'
+          DataSource = dtProdutoGrupo
+          Text = ''
         end
-        object RLLabel7: TRLLabel
-          Left = 677
-          Top = 0
-          Width = 38
+        object RLDBText3: TRLDBText
+          Left = 465
+          Top = 4
+          Width = 67
           Height = 16
-          Caption = 'Valor'
+          DataField = 'quantidade'
+          DataSource = dtProdutoGrupo
+          Text = ''
+        end
+        object RLDBText4: TRLDBText
+          Left = 626
+          Top = 6
+          Width = 30
+          Height = 16
+          Alignment = taJustify
+          DataField = 'valor'
+          DataSource = dtProdutoGrupo
+          Text = ''
+        end
+      end
+      object RLBand2: TRLBand
+        Left = 0
+        Top = 65
+        Width = 718
+        Height = 64
+        BandType = btSummary
+        object RLDBResult1: TRLDBResult
+          Left = 603
+          Top = 14
+          Width = 106
+          Height = 16
+          Alignment = taRightJustify
+          DataField = 'quantidade'
+          DataSource = dtProdutoGrupo
+          Info = riSum
+          Text = ''
+        end
+        object RLDraw3: TRLDraw
+          Left = 304
+          Top = 6
+          Width = 410
+          Height = 7
+          DrawKind = dkLine
+          Pen.Width = 2
+        end
+        object RLLabel10: TRLLabel
+          Left = 375
+          Top = 14
+          Width = 221
+          Height = 16
+          Caption = 'Quantidade estoque por categoria'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           ParentFont = False
-          Transparent = False
+        end
+        object RLLabel11: TRLLabel
+          Left = 408
+          Top = 36
+          Width = 188
+          Height = 16
+          Caption = 'M'#233'dia de valor por categoria'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object RLDBResult2: TRLDBResult
+          Left = 622
+          Top = 36
+          Width = 88
+          Height = 16
+          Alignment = taRightJustify
+          DataField = 'valor'
+          DataSource = dtProdutoGrupo
+          Info = riAverage
+          Text = ''
         end
       end
     end
@@ -387,7 +369,8 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
       #9'p.descricao,'
       #9'p.valor, '
       #9'p.quantidade, '
-      #9'p.categoriaID'
+      #9'p.categoriaID,'
+      #9'cat.descricao'
       'from produtos as p'
       'left join categorias as cat on cat.id = p.categoriaID'
       'order by p.categoriaID, p.id')

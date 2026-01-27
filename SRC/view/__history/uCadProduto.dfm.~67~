@@ -1,6 +1,7 @@
 object fCadProduto: TfCadProduto
   Left = 0
   Top = 0
+  BorderIcons = [biSystemMenu]
   Caption = 'Cadastro de Produtos'
   ClientHeight = 649
   ClientWidth = 1102
@@ -23,7 +24,6 @@ object fCadProduto: TfCadProduto
     Color = clWhite
     ParentBackground = False
     TabOrder = 0
-    ExplicitTop = 474
     object btnNavegador: TDBNavigator
       Left = 579
       Top = 27
@@ -43,7 +43,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 1
-      ExplicitLeft = 8
     end
     object pnlBTnNovo: TPanel
       Left = 3
@@ -59,9 +58,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 2
-      ExplicitLeft = 8
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnNovo: TSpeedButton
         Left = 1
         Top = 1
@@ -1637,9 +1633,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 3
-      ExplicitLeft = 141
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnAlterar: TSpeedButton
         Left = 1
         Top = 1
@@ -3210,8 +3203,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 4
-      ExplicitLeft = 125
-      ExplicitTop = 2
     end
     object pnlEspaco2: TPanel
       Left = 266
@@ -3223,9 +3214,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 5
-      ExplicitLeft = 271
-      ExplicitTop = 5
-      ExplicitHeight = 167
     end
     object pnlBtnCancelar: TPanel
       Left = 269
@@ -3241,9 +3229,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 6
-      ExplicitLeft = 274
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnCancelar: TSpeedButton
         Left = 1
         Top = 1
@@ -4804,7 +4789,7 @@ object fCadProduto: TfCadProduto
         ExplicitHeight = 165
       end
     end
-    object Panel1: TPanel
+    object pnlEspaco4: TPanel
       Left = 399
       Top = 0
       Width = 3
@@ -4814,9 +4799,6 @@ object fCadProduto: TfCadProduto
       Color = clWhite
       ParentBackground = False
       TabOrder = 7
-      ExplicitLeft = 404
-      ExplicitTop = 5
-      ExplicitHeight = 167
     end
     object pnlBtnGravar: TPanel
       Left = 402
@@ -4832,9 +4814,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 8
-      ExplicitLeft = 407
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnGravar: TSpeedButton
         Left = 1
         Top = 1
@@ -6410,9 +6389,6 @@ object fCadProduto: TfCadProduto
       Padding.Bottom = 1
       ParentBackground = False
       TabOrder = 9
-      ExplicitLeft = 967
-      ExplicitTop = 5
-      ExplicitHeight = 167
       object btnFechar: TSpeedButton
         Left = 1
         Top = 0
@@ -7981,11 +7957,9 @@ object fCadProduto: TfCadProduto
     Top = 0
     Width = 1102
     Height = 472
-    ActivePage = pgManutencao
+    ActivePage = pgListagem
     Align = alClient
     TabOrder = 1
-    ExplicitWidth = 840
-    ExplicitHeight = 374
     object pgListagem: TTabSheet
       Caption = 'Listagem'
       object dgLista: TDBGrid

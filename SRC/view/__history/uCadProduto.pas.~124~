@@ -223,7 +223,8 @@ begin
     if cbCategoria.ItemIndex = -1 then
       raise Exception.Create('Por favor selecionar uma categoria para o produto a ser cadastrado');
 
-     ShowMessage(edtQuantidade.Text);
+    if edtQuantidade.Text = '' then
+      raise Exception.Create('Por favor colocar o número zero no campo');
 
     if MessageDlg('Deseja adicionar o produto: ' + edtNome.Text + ' como novo?', mtWarning, [mbYes, mbNo], 0) = mrYes then
     begin

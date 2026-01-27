@@ -189,7 +189,6 @@ var
   i          : integer;
 begin
 
-
   // Carrega dados da venda principal
   with quLista do
   begin
@@ -331,6 +330,7 @@ begin
 
   est := StrToIntDef(estoque, 0);
   qtd := StrToIntDef(edtQuantidadeTemp.Text, 0);
+  ShowMessage(IntToStr(qtd));
 
   // Valida se quantidade solicitada é maior que estoque disponível
   if qtd = 0 then
@@ -354,6 +354,7 @@ begin
 
   // Calcula total = quantidade * preço unitário
   edtTotalProdutoTemp.Text := FloatToStr(qtd * precoUnit);
+
 end;
 
 procedure TfUproVendas.btnGravarClick(Sender: TObject);
@@ -364,6 +365,7 @@ var
 begin
   quantidadeAtual := 0;
   quantidadeNova  := 0;
+
 
   if edtID.Text = '' then
   begin
@@ -408,14 +410,14 @@ begin
                 begin
                   close;
                   sql.Text :=
-                  'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)' +
-                  'values('                                                                                            +
-                  IntToStr(idpedido)                                                                                   +   ', ' +
-                  IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                           +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                            +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value)                          +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                            +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value)                      +   ') ';
+                  'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)'                                                   +
+                  'values('                                                                                                                                              +
+                  IntToStr(idpedido)                                                                                                                                     +   ', ' +
+                  IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                                                                             +   ', ' +
+                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                                                                              +   ', ' +
+                  StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])      +   ', ' +
+                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                                                                              +   ', ' +
+                  StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])  +   ') ';
                   ExecSQL;
                   ShowMessage('Itens do pedido foram adicionados');
                 end;
@@ -474,10 +476,12 @@ begin
           begin
             close;
             sql.Text :=
-            'INSERT INTO vendas (clienteID, dataVenda, totalVenda) VALUES (' +
-            TusrItens(cbCliente.Items.Objects[cbCliente.ItemIndex]).id       + ', ' +
-            QuotedStr(DateToStr(dtVenda.Date))                               + ', ' +
-            QuotedStr(edtValorTotalVenda.Text)                               + ') ' ;
+            'INSERT INTO vendas (clienteID, dataVenda, totalVenda) VALUES ('                                          +
+            TusrItens(cbCliente.Items.Objects[cbCliente.ItemIndex]).id                                                + ', ' +
+            QuotedStr(DateToStr(dtVenda.Date))                                                                        + ', ' +
+            StringReplace(StringReplace(edtValorTotalVenda.Text, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])  + ') ' ;
+            //QuotedStr(edtValorTotalVenda.Text)
+
 
             ExecSQL;
             close;
@@ -495,14 +499,14 @@ begin
                 begin
                   close;
                   sql.Text :=
-                  'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)' +
-                  'values('                                                                                            +
-                  IntToStr(idpedido)                                                                                   +   ', ' +
-                  IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                           +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                            +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value)                          +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                            +   ', ' +
-                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value)                      +   ') ';
+                  'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)'                                                   +
+                  'values('                                                                                                                                              +
+                  IntToStr(idpedido)                                                                                                                                     +   ', ' +
+                  IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                                                                             +   ', ' +
+                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                                                                              +   ', ' +
+                  StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])      +   ', ' +
+                  QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                                                                              +   ', ' +
+                  StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value, '.', '', [rfReplaceAll]), ',' , '.', [rfReplaceAll]) +   ') ';
                   ExecSQL;
                 end;
                  clDTBaseTemporariaItensVendas.Next;
@@ -603,15 +607,18 @@ begin
               begin
                 close;
                 sql.Text :=
-                'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)' +
-                'values('                                                                                            +
-                QuotedStr(edtID.Text)                                                                                +   ', ' +
-                IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                           +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                            +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value)                          +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                            +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value)                      +   ') ';
+                'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)'                                                          +
+                'values('                                                                                                                                                     +
+                QuotedStr(edtID.Text)                                                                                                                                         +   ', ' +
+                IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                                                                                    +   ', ' +
+                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                                                                                     +   ', ' +
+                StringReplace(StringReplace(QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value), '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])  +   ', ' +
+                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                                                                                     +   ', ' +
+                StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])         +   ') ';
                 ExecSQL;
+
+
+                //QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value)
               end;
                clDTBaseTemporariaItensVendas.Next;
             end;
@@ -672,9 +679,9 @@ begin
           'UPDATE vendas SET '  +
           ' clienteID =  '      + TusrItens(cbCliente.Items.Objects[cbCliente.ItemIndex]).id +  ', ' +
           ' dataVenda =  '      + QuotedStr(DateToStr(dtVenda.Date)) +                          ', ' +
-          ' totalVenda = '      + QuotedStr(edtValorTotalVenda.Text) +
+          ' totalVenda = '      + StringReplace(StringReplace(edtValorTotalVenda.Text, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll]) +
           ' WHERE id  =  '      + QuotedStr(edtID.Text);
-          ExecSQL;
+          ExecSQL;                //QuotedStr(edtValorTotalVenda.Text)
 
           close;
           sql.Text := 'DELETE FROM vendasItens WHERE vendaID = ' + edtID.Text;
@@ -695,15 +702,17 @@ begin
               begin
                 close;
                 sql.Text :=
-                'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)' +
-                'values('                                                                                            +
-                QuotedStr(edtID.Text)                                                                                +   ', ' +
-                IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                           +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                            +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value)                          +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                            +   ', ' +
-                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value)                      +   ') ';
+                'INSERT INTO vendasItens (vendaID, produtoID, nomeProduto, valorUnitario, quantidade, totalProduto)'                                                  +
+                'values('                                                                                                                                             +
+                QuotedStr(edtID.Text)                                                                                                                                 +   ', ' +
+                IntToStr(clDTBaseTemporariaItensVendas.FieldByName('produtoID').AsInteger)                                                                            +   ', ' +
+                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('nomeProduto').Value)                                                                             +   ', ' +
+                StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll])     +   ', ' +
+                QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('quantidade').Value )                                                                             +   ', ' +
+                StringReplace(StringReplace(clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value, '.', '', [rfReplaceAll]), ',', '.', [rfReplaceAll]) +   ') ';
                 ExecSQL;
+
+                //QuotedStr(clDTBaseTemporariaItensVendas.FieldByName('valorUnitario').Value)
               end;
                clDTBaseTemporariaItensVendas.Next;
             end;
@@ -846,6 +855,7 @@ begin
   edtTotalProdutoTemp.Text := FloatToStr(calcular(edtValorUnitTemp.Text,edtQuantidadeTemp.Text));
 end;
 
+
 procedure TfUproVendas.FormCreate(Sender: TObject);
 begin
  clDTBaseTemporariaItensVendas.CreateDataSet;
@@ -962,13 +972,6 @@ begin
     idProduto     := clDTBaseTemporariaItensVendas.FieldByName('produtoID').Value;
     idItensVendas := clDTBaseTemporariaItensVendas.FieldByName('numeroItem').Value;
 
-   // ShowMessage(IntToStr(idItensVendas));
-
-
-    //idVenda    := clDTBaseTemporariaItensVendas.FieldByName('vendaID').Value;
-
-    //ShowMessage(IntToStr(quantidade));
-   // ShowMessage(IntToStr(idProduto));
 
     with quLista2 do
     begin
@@ -976,11 +979,8 @@ begin
       sql.Text := 'SELECT id, quantidade FROM produtos where ID = ' + QuotedStr(IntToStr(idProduto));
       open;
       quantidadeEstoqueAtual := FieldByName('quantidade').AsInteger;
-     // ShowMessage(IntToStr(quantidadeEstoqueAtual));
 
       quantidadeAtualizada := quantidade + quantidadeEstoqueAtual;
-
-     // ShowMessage(IntToStr(quantidadeAtualizada));
 
       with DM.QU do
       begin
@@ -1008,7 +1008,7 @@ begin
     begin
       i := i + 1;
       edit;
-      clDTBaseTemporariaItensVendas.FieldByName('numeroItem').Value        := i;
+      clDTBaseTemporariaItensVendas.FieldByName('numeroItem').Value  := i;
       post;
       next;
     end;
@@ -1064,9 +1064,8 @@ begin
       clDTBaseTemporariaItensVendas.FieldByName('valorTotalProduto').value := edtTotalProdutoTemp.Text;
     clDTBaseTemporariaItensVendas.post;
 
+
     clDTBaseTemporariaItensVendas.IndexFieldNames := 'numeroItem';
-
-
 
     edtValorTotalVenda.Text := FloatToStr(totalizarVenda);
     limpaCampos;

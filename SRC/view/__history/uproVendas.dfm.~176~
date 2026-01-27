@@ -7974,6 +7974,8 @@ object fUproVendas: TfUproVendas
         ActivePage = pgManutencao
         Align = alClient
         TabOrder = 0
+        ExplicitLeft = 9
+        ExplicitTop = -5
         object pgListagem: TTabSheet
           Caption = 'Listagem'
           object dgLista: TDBGrid
@@ -8451,6 +8453,7 @@ object fUproVendas: TfUproVendas
                 ParentFont = False
                 TabOrder = 6
                 OnChange = edtQuantidadeTempChange
+                OnKeyUp = edtQuantidadeTempKeyUp
               end
             end
             object pnlGrid: TDBGrid
@@ -8520,9 +8523,6 @@ object fUproVendas: TfUproVendas
     StoreDefs = True
     Left = 408
     Top = 232
-    object clDTBaseTemporariaItensVendasID: TIntegerField
-      FieldName = 'ID'
-    end
     object clDTBaseTemporariaItensVendasnumeroItem: TIntegerField
       Alignment = taCenter
       DisplayLabel = 'N'#250'mero Item'

@@ -235,11 +235,11 @@ begin
           'INSERT INTO produtos ' +
           '(nome, descricao, valor, quantidade, categoriaID) ' +
           'VALUES (' +
-          QuotedStr(edtNome.Text)       + ', ' +
-          QuotedStr(mmDescricao.Text)   + ', ' +
-          QuotedStr(edtValor.Text)      + ', ' +
-          QuotedStr(edtQuantidade.Text) + ', ' +
-          TusrItens(cbCategoria.Items.Objects[cbCategoria.ItemIndex]).id + ')';
+          QuotedStr(edtNome.Text)                                                                       + ', ' +
+          QuotedStr(mmDescricao.Text)                                                                   + ', ' +
+          StringReplace(StringReplace(edtValor.Text, '.', '', [rfReplaceAll]),',','.', [rfReplaceAll])  + ',' +
+          QuotedStr(edtQuantidade.Text)                                                                 + ', ' +
+          TusrItens(cbCategoria.Items.Objects[cbCategoria.ItemIndex]).id                                + ')';
         ExecSQL;
         ShowMessage('Novo produto criado');
 
@@ -273,10 +273,10 @@ begin
         Close;
         SQL.Text :=
           'UPDATE produtos SET ' +
-          'nome = '        + QuotedStr(edtNome.Text)       + ', ' +
-          'descricao = '   + QuotedStr(mmDescricao.Text)   + ', ' +
-          'valor = '       + QuotedStr(edtValor.Text)      + ', ' +
-          'quantidade = '  + QuotedStr(edtQuantidade.Text) + ', ' +
+          'nome = '        + QuotedStr(edtNome.Text)                                                                        + ', ' +
+          'descricao = '   + QuotedStr(mmDescricao.Text)                                                                    + ', ' +
+          'valor = '       + StringReplace(StringReplace(edtValor.Text, '.','', [rfReplaceAll]), ',', '.', [rfReplaceAll])  + ', ' +
+          'quantidade = '  + QuotedStr(edtQuantidade.Text)                                                                  + ', ' +
           'categoriaID = ' + TusrItens(cbCategoria.Items.Objects[cbCategoria.ItemIndex]).id +
           ' WHERE id = '   + QuotedStr(edtID1.Text);
         ExecSQL;

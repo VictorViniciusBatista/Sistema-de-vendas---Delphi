@@ -4,9 +4,9 @@ use VendasOficial
 
 --- reiniciar a contagem da tabela necessário deletar os dados da tabela primeiro
 --1° 
-  delete clientes
+  delete vendasItens
 --2° reiniciar contagem
-  DBCC CHECKIDENT ('clientes', RESEED, 0);  --exemplo DBCC CHECKIDENT ('categorias', RESEED, 0);
+  DBCC CHECKIDENT ('vendasItens', RESEED, 0);  --exemplo DBCC CHECKIDENT ('categorias', RESEED, 0);
 
   select * from vendasItens
   select * from vendas
@@ -70,39 +70,38 @@ dataNascimento datetime
 end
 
 
-
 CREATE TABLE produtos
 (
 id int primary key identity (1,1), 
 nome varchar (60), 
 descricao varchar (200), 
-valor varchar (100),
-quantidade varchar (100),
+valor decimal (10,2),
+quantidade int,
 categoriaID int 
 )
 
 --usar no delphi para atualizar o check do banco de dados
 if OBJECT_ID ('produtos') is null
 begin
-create table produtos 
+CREATE TABLE produtos
 (
 id int primary key identity (1,1), 
 nome varchar (60), 
 descricao varchar (200), 
-valor varchar (100),
-quantidade varchar (100),
+valor real,
+quantidade int,
 categoriaID int 
 )
 end
 
 
-
+drop table vendas
 CREATE TABLE vendas
 (
 id int primary key identity (1,1), 
 clienteID int, 
 dataVenda datetime default getdate(), 
-totalVenda varchar (100) default 0,
+totalVenda decimal (10,2) default 0,
 )
 
 --usar no delphi para atualizar o check do banco de dados
@@ -113,9 +112,10 @@ create table vendas
 id int primary key identity (1,1), 
 clenteID int, 
 dataVenda datetime default getdate(), 
-totalVenda varchar (100) default 0,
+totalVenda decimal (10,2) default 0,
 )
 end
+
 
 
 CREATE TABLE vendasItens
@@ -124,9 +124,9 @@ id int primary key identity (1,1),
 vendaID int,
 produtoID varchar (100), 
 nomeProduto varchar (100), 
-valorUnitario varchar (100), 
-quantidade varchar (100), 
-totalProduto varchar (100)
+valorUnitario decimal (10,2) default (0), 
+quantidade int default (0), 
+totalProduto decimal (10,2)
 )
 
 --usar no delphi para atualizar o check do banco de dados
@@ -138,9 +138,9 @@ id int primary key identity (1,1),
 vendaID int,
 produtoID varchar (100), 
 nomeProduto varchar (100), 
-valorUnitario varchar (100), 
-quantidade varchar (100), 
-totalProduto varchar (100)
+valorUnitario int default (0), 
+quantidade int default (0), 
+totalProduto real
 )
 end
 

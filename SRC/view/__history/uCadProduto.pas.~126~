@@ -223,8 +223,10 @@ begin
     if cbCategoria.ItemIndex = -1 then
       raise Exception.Create('Por favor selecionar uma categoria para o produto a ser cadastrado');
 
-    if MessageDlg('Deseja adicionar o produto: ' + edtNome.Text + ' como novo?',
-                  mtWarning, [mbYes, mbNo], 0) = mrYes then
+    if edtQuantidade.Text = '' then
+      raise Exception.Create('Por favor colocar o número zero no campo');
+
+    if MessageDlg('Deseja adicionar o produto: ' + edtNome.Text + ' como novo?', mtWarning, [mbYes, mbNo], 0) = mrYes then
     begin
       with DM.QU do
       begin
@@ -233,11 +235,11 @@ begin
           'INSERT INTO produtos ' +
           '(nome, descricao, valor, quantidade, categoriaID) ' +
           'VALUES (' +
-          QuotedStr(edtNome.Text)       + ', ' +
-          QuotedStr(mmDescricao.Text)   + ', ' +
-          QuotedStr(edtValor.Text)      + ', ' +
-          QuotedStr(edtQuantidade.Text) + ', ' +
-          TusrItens(cbCategoria.Items.Objects[cbCategoria.ItemIndex]).id + ')';
+          QuotedStr(edtNome.Text)                                                                       + ', ' +
+          QuotedStr(mmDescricao.Text)                                                                   + ', ' +
+          StringReplace(StringReplace(edtValor.Text, '.', '', [rfReplaceAll]),',','.', [rfReplaceAll])  + ',' +
+          QuotedStr(edtQuantidade.Text)                                                                 + ', ' +
+          TusrItens(cbCategoria.Items.Objects[cbCategoria.ItemIndex]).id                                + ')';
         ExecSQL;
         ShowMessage('Novo produto criado');
 
