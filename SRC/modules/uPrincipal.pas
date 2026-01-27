@@ -36,6 +36,10 @@ type
 
     // Painel de fundo da tela principal
     pnlFundo: TPanel;
+    Categoria2: TMenuItem;
+    N5: TMenuItem;
+    Fichacliente1: TMenuItem;
+    produtoporcateegoria1: TMenuItem;
 
     // Eventos dos menus e do formulário
     procedure mnFecharClick(Sender: TObject);      // Fecha a aplicação
@@ -44,7 +48,12 @@ type
     procedure Produto1Click(Sender: TObject);      // Abre cadastro de produtos
     procedure FormCreate(Sender: TObject);         // Executado na criação do formulário
     procedure Vendas1Click(Sender: TObject);
-    procedure pnlFundoClick(Sender: TObject);       // Abre tela de vendas
+    procedure pnlFundoClick(Sender: TObject);
+    procedure Categoria2Click(Sender: TObject);
+    procedure Clienters1Click(Sender: TObject);
+    procedure Fichacliente1Click(Sender: TObject);
+    procedure Produto2Click(Sender: TObject);
+    procedure produtoporcateegoria1Click(Sender: TObject);       // Abre tela de vendas
   private
     // Procedure responsável por atualizar dados do banco
     procedure atualizarBancoDados(aForm: TfAtualizarDB);
@@ -63,7 +72,9 @@ implementation
 uses
   // Outras unidades utilizadas pelo sistema
   uModelo, uCadCategoria, uCadCliente, uCadProduto, uDM,
-  uDMcarregarAtualizarBancoDados, uproVendas;
+  uDMcarregarAtualizarBancoDados, uproVendas, uRelatorioCategoria,
+  uRelatorioCliente, uFichaCliente, uFichaCliente2, uRelCadProduto,
+  uRelCadProdutoComGrupoCategoria;
 
 {------------------------------------------------------------------------------
   Procedure: atualizarBancoDados
@@ -122,6 +133,13 @@ begin
   // fModelo.ShowModal;
 end;
 
+procedure TfPrincipal.Categoria2Click(Sender: TObject);
+begin
+  fRelatorioCategoria := TfRelatorioCategoria.Create(self);
+  fRelatorioCategoria.Relatorio.PreviewModal;
+  fRelatorioCategoria.Release;
+end;
+
 {------------------------------------------------------------------------------
   Evento: Cliente1Click
   Objetivo : Abre a tela de cadastro de clientes.
@@ -133,12 +151,27 @@ begin
   fCadCliente.Release;                       // Libera memória
 end;
 
+procedure TfPrincipal.Clienters1Click(Sender: TObject);
+begin
+  fRelatorioCliente := TfRelatorioCliente.Create(self);
+  fRelatorioCliente.Relatorio.PreviewModal;
+  fRelatorioCliente.Release;
+end;
+
+procedure TfPrincipal.Fichacliente1Click(Sender: TObject);
+begin
+  fFichaCliente2 := TfFichaCliente2.Create(self);
+  fFichaCliente2.Relatorio.PreviewModal;
+  fFichaCliente2.Release;
+end;
+
 {------------------------------------------------------------------------------
   Evento: FormCreate
   Objetivo : Executado na criação do formulário principal.
              Responsável por abrir a tela de atualização do banco de dados
              e executar a procedure atualizarBancoDados.
 ------------------------------------------------------------------------------}
+
 procedure TfPrincipal.FormCreate(Sender: TObject);
 begin
   fAtualizarDB := TfAtualizarDB.Create(self);   // Cria tela de atualização
@@ -171,6 +204,20 @@ begin
   fCadProduto := TfCadProduto.Create(self);  // Cria o formulário de produtos
   fCadProduto.ShowModal;                     // Exibe como modal
   fCadProduto.Release;                       // Libera memória
+end;
+
+procedure TfPrincipal.Produto2Click(Sender: TObject);
+begin
+  fRelCadProduto := TfRelCadProduto.Create(self);
+  fRelCadProduto.relatorio.PreviewModal;
+  fRelCadProduto.Release;
+end;
+
+procedure TfPrincipal.produtoporcateegoria1Click(Sender: TObject);
+begin
+  fRelCadProdutoComGrupoCategoria := TfRelCadProdutoComGrupoCategoria.Create(self);
+  fRelCadProdutoComGrupoCategoria.Relatorio.PreviewModal;
+  fRelCadProdutoComGrupoCategoria.Release;
 end;
 
 {------------------------------------------------------------------------------

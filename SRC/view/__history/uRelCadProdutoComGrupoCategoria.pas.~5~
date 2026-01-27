@@ -1,0 +1,63 @@
+unit uRelCadProdutoComGrupoCategoria;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, RLReport, RLFilters, RLPDFFilter,
+  Data.DB, Data.Win.ADODB;
+
+type
+  TfRelCadProdutoComGrupoCategoria = class(TForm)
+    quProdutoGrupo: TADOQuery;
+    dtProdutoGrupo: TDataSource;
+    RLPDFFilter1: TRLPDFFilter;
+    Relatorio: TRLReport;
+    Cabecalho: TRLBand;
+    RLLabel1: TRLLabel;
+    RLDraw1: TRLDraw;
+    Rodape: TRLBand;
+    RLSystemInfo3: TRLSystemInfo;
+    RLLabel3: TRLLabel;
+    RLSystemInfo2: TRLSystemInfo;
+    RLLabel2: TRLLabel;
+    RLSystemInfo1: TRLSystemInfo;
+    RLDraw2: TRLDraw;
+    BandaDoGrupo: TRLGroup;
+    RLBand2: TRLBand;
+    RLDBText6: TRLDBText;
+    RLDBText5: TRLDBText;
+    RLLabel8: TRLLabel;
+    RLLabel11: TRLLabel;
+    RegistrosDB: TRLBand;
+    RLDBText1: TRLDBText;
+    RLDBText2: TRLDBText;
+    RLDBText3: TRLDBText;
+    RLDBText4: TRLDBText;
+    RLBand1: TRLBand;
+    RLDBResult1: TRLDBResult;
+    RLDBResult2: TRLDBResult;
+    RLLabel9: TRLLabel;
+    RLLabel10: TRLLabel;
+    RLDraw3: TRLDraw;
+    RLBand3: TRLBand;
+    RLLabel4: TRLLabel;
+    RLLabel5: TRLLabel;
+    RLLabel6: TRLLabel;
+    RLLabel7: TRLLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria;
+
+implementation
+
+{$R *.dfm}
+
+uses uDM;
+
+end.

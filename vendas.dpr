@@ -11,7 +11,13 @@ uses
   uAtualizarDB in 'SRC\modules\uAtualizarDB.pas' {fAtualizarDB},
   uDMcarregarAtualizarBancoDados in 'SRC\modules\uDMcarregarAtualizarBancoDados.pas' {DMcarregarAtualizarBancoDados: TDataModule},
   uDMBaseVendas in 'SRC\modules\uDMBaseVendas.pas' {DataModule1: TDataModule},
-  uproVendas in 'SRC\view\uproVendas.pas' {fUproVendas};
+  uproVendas in 'SRC\view\uproVendas.pas' {fUproVendas},
+  uRelatorioCategoria in 'SRC\view\uRelatorioCategoria.pas' {fRelatorioCategoria},
+  uRelatorioCliente in 'SRC\view\uRelatorioCliente.pas' {fRelatorioCliente},
+  uFichaCliente in 'SRC\view\uFichaCliente.pas' {fFichaCliente},
+  uFichaCliente2 in 'SRC\view\uFichaCliente2.pas' {fFichaCliente2},
+  uRelCadProduto in 'SRC\view\uRelCadProduto.pas' {fRelCadProduto},
+  uRelCadProdutoComGrupoCategoria in 'SRC\view\uRelCadProdutoComGrupoCategoria.pas' {fRelCadProdutoComGrupoCategoria};
 
 {$R *.res}
 

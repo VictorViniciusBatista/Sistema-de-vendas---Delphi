@@ -1,0 +1,66 @@
+unit uFichaCliente;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, RLReport, Vcl.Imaging.pngimage, Data.DB,
+  Data.Win.ADODB, RLFilters, RLPDFFilter;
+
+type
+  TfFichaCliente = class(TForm)
+    Relatorio: TRLReport;
+    cabecalho: TRLBand;
+    RLLabel1: TRLLabel;
+    RLDraw1: TRLDraw;
+    rodape: TRLBand;
+    RLDraw2: TRLDraw;
+    RLSystemInfo1: TRLSystemInfo;
+    conteudo: TRLBand;
+    RLDraw3: TRLDraw;
+    RLImage1: TRLImage;
+    RLAngleLabel1: TRLAngleLabel;
+    quFichaCliente: TADOQuery;
+    dtFichaCliente: TDataSource;
+    RLPDFFilter1: TRLPDFFilter;
+    RLLabel3: TRLLabel;
+    RLSystemInfo2: TRLSystemInfo;
+    RLLabel2: TRLLabel;
+    RLSystemInfo3: TRLSystemInfo;
+    quFicha: TADOQuery;
+    dtFicha: TDataSource;
+    procedure FormShow(Sender: TObject);
+  private
+  procedure pegaDados;
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fFichaCliente: TfFichaCliente;
+
+implementation
+
+{$R *.dfm}
+
+uses uDM;
+
+{ TfFichaCliente }
+
+procedure TfFichaCliente.FormShow(Sender: TObject);
+begin
+  pegaDados;
+end;
+
+procedure TfFichaCliente.pegaDados;
+begin
+  with quFichaCliente do
+  begin
+    close;
+    sql.Text := 'SELECT * FROM clientes';
+    open;
+  end;
+end;
+
+end.

@@ -1,0 +1,46 @@
+unit uRelatorioCliente;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, RLReport, Data.DB, Data.Win.ADODB;
+
+type
+  TfRelatorioCliente = class(TForm)
+    Relatorio: TRLReport;
+    cabecalho: TRLBand;
+    RLLabel1: TRLLabel;
+    RLDraw1: TRLDraw;
+    rodape: TRLBand;
+    RLDraw2: TRLDraw;
+    RLSystemInfo1: TRLSystemInfo;
+    RLSystemInfo2: TRLSystemInfo;
+    RLSystemInfo3: TRLSystemInfo;
+    RLLabel2: TRLLabel;
+    RLLabel3: TRLLabel;
+    conteudo: TRLBand;
+    RLDBText1: TRLDBText;
+    RLDBText2: TRLDBText;
+    RLBand1: TRLBand;
+    RLPanel1: TRLPanel;
+    RLLabel5: TRLLabel;
+    RLLabel4: TRLLabel;
+    quCliente: TADOQuery;
+    dtCliente: TDataSource;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fRelatorioCliente: TfRelatorioCliente;
+
+implementation
+
+{$R *.dfm}
+
+uses uDM;
+
+end.

@@ -1,0 +1,44 @@
+unit uFichaCliente2;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, RLReport, Data.DB, Data.Win.ADODB,
+  RLFilters, RLPDFFilter;
+
+type
+  TfFichaCliente2 = class(TForm)
+    Relatorio: TRLReport;
+    RLPDFFilter1: TRLPDFFilter;
+    quFichaCliente: TADOQuery;
+    dtFichaCliente: TDataSource;
+    topo: TRLBand;
+    RLLabel1: TRLLabel;
+    RLDraw1: TRLDraw;
+    rodape: TRLBand;
+    RLSystemInfo1: TRLSystemInfo;
+    RLLabel3: TRLLabel;
+    RLSystemInfo2: TRLSystemInfo;
+    RLLabel2: TRLLabel;
+    RLSystemInfo3: TRLSystemInfo;
+    RLDraw2: TRLDraw;
+    RLBand3: TRLBand;
+    RLLabel4: TRLLabel;
+    RLDBText1: TRLDBText;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fFichaCliente2: TfFichaCliente2;
+
+implementation
+
+{$R *.dfm}
+
+uses uDM;
+
+end.

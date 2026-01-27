@@ -1,0 +1,65 @@
+unit uFichaCliente;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, RLReport, Vcl.Imaging.pngimage, Data.DB,
+  Data.Win.ADODB, RLFilters, RLPDFFilter;
+
+type
+  TfFichaCliente = class(TForm)
+    Relatorio: TRLReport;
+    cabecalho: TRLBand;
+    RLLabel1: TRLLabel;
+    RLDraw1: TRLDraw;
+    rodape: TRLBand;
+    RLDraw2: TRLDraw;
+    RLSystemInfo1: TRLSystemInfo;
+    RLSystemInfo2: TRLSystemInfo;
+    RLSystemInfo3: TRLSystemInfo;
+    RLLabel2: TRLLabel;
+    RLLabel3: TRLLabel;
+    conteudo: TRLBand;
+    RLDBText2: TRLDBText;
+    RLDBText1: TRLDBText;
+    RLDBText4: TRLDBText;
+    RLLabel4: TRLLabel;
+    RLLabel5: TRLLabel;
+    RLLabel6: TRLLabel;
+    RLDBText3: TRLDBText;
+    RLLabel7: TRLLabel;
+    RLLabel8: TRLLabel;
+    RLDBText5: TRLDBText;
+    RLLabel9: TRLLabel;
+    RLDBText6: TRLDBText;
+    RLLabel10: TRLLabel;
+    RLDBText7: TRLDBText;
+    RLLabel11: TRLLabel;
+    RLDBText8: TRLDBText;
+    RLLabel12: TRLLabel;
+    RLDBText9: TRLDBText;
+    RLLabel13: TRLLabel;
+    RLDBText10: TRLDBText;
+    RLDraw3: TRLDraw;
+    RLImage1: TRLImage;
+    RLAngleLabel1: TRLAngleLabel;
+    quCliente: TADOQuery;
+    dtCliente: TDataSource;
+    RLPDFFilter1: TRLPDFFilter;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fFichaCliente: TfFichaCliente;
+
+implementation
+
+{$R *.dfm}
+
+uses uDM;
+
+end.

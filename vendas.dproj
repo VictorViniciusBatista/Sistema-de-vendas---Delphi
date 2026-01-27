@@ -168,6 +168,30 @@
             <Form>fUproVendas</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="SRC\view\uRelatorioCategoria.pas">
+            <Form>fRelatorioCategoria</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uRelatorioCliente.pas">
+            <Form>fRelatorioCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uFichaCliente.pas">
+            <Form>fFichaCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uFichaCliente2.pas">
+            <Form>fFichaCliente2</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uRelCadProduto.pas">
+            <Form>fRelCadProduto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uRelCadProdutoComGrupoCategoria.pas">
+            <Form>fRelCadProdutoComGrupoCategoria</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

@@ -2,8 +2,8 @@ object fPrincipal: TfPrincipal
   Left = 0
   Top = 0
   Caption = 'Menu Principal'
-  ClientHeight = 441
-  ClientWidth = 624
+  ClientHeight = 426
+  ClientWidth = 674
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -17,8 +17,8 @@ object fPrincipal: TfPrincipal
   object pnlFundo: TPanel
     Left = 0
     Top = 0
-    Width = 624
-    Height = 441
+    Width = 674
+    Height = 426
     Align = alClient
     BevelOuter = bvNone
     Color = clWhite
@@ -63,14 +63,31 @@ object fPrincipal: TfPrincipal
     end
     object Relatrios1: TMenuItem
       Caption = 'Relat'#243'rios'
+      object Categoria2: TMenuItem
+        Caption = 'Categoria'
+        OnClick = Categoria2Click
+      end
+      object N5: TMenuItem
+        Caption = '-'
+      end
       object Clienters1: TMenuItem
         Caption = 'Clientes'
+        OnClick = Clienters1Click
+      end
+      object Fichacliente1: TMenuItem
+        Caption = 'Ficha cliente'
+        OnClick = Fichacliente1Click
       end
       object N3: TMenuItem
         Caption = '-'
       end
       object Produto2: TMenuItem
         Caption = 'Produto'
+        OnClick = Produto2Click
+      end
+      object produtoporcateegoria1: TMenuItem
+        Caption = 'produto por categoria'
+        OnClick = produtoporcateegoria1Click
       end
       object N4: TMenuItem
         Caption = '-'

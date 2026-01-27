@@ -16,6 +16,8 @@ use VendasOficial
 -----------------------------------------------------------------------------------------------------------
 
 
+
+
 --- Tabelas criadas------
 create table categorias
 (
@@ -66,6 +68,7 @@ email varchar (100),
 dataNascimento datetime
 )
 end
+
 
 
 CREATE TABLE produtos
@@ -146,6 +149,23 @@ end
 
 -----Selects-------
 
+select
+	p.id, 
+	p.nome,
+	p.descricao,
+	p.valor, 
+	p.quantidade, 
+	p.categoriaID
+from produtos as p
+left join categorias as cat on cat.id = p.categoriaID
+order by p.categoriaID, p.id
+
+
+SELECT * FROM clientes ORDER BY nome
+
+
+SELECT * FROM produtos
+
 
 
 select * from clientes
@@ -188,14 +208,33 @@ select * from produtos
 
 SELECT * FROM vendasItens WHERE vendaID =1
 
---drop table vendas
+select * from categorias
+select * from produtos
+
+
+select
+	p.id, 
+	p.nome,
+	p.descricao,
+	p.valor, 
+	p.quantidade, 
+	p.categoriaID,
+	cat.descricao
+from produtos as p
+left join categorias as cat on cat.id = p.categoriaID
+order by p.categoriaID, p.id
+
 
 SELECT MAX(id) FROM vendas
+
+select * from categorias
 
 
 --------------
 --Drops ou apagar dados da tabela 
-drop table vendasItens
+--drop table vendasItens
+
+--drop table vendas
 
 --delete from vendas 
 
@@ -220,6 +259,9 @@ update categorias set descricao = 'Periferico' where id = 4
 update vendas set clienteID = 1, dataVenda = '2026-01-09 00:00:00.000', totalVenda = '2'
 
 update produtos set quantidade = 10 where id = 2
+
+
+update clientes set endereco = 'Rua azomar batista de carvalho 47', cidade = 'Sorocaba', estado = 'SP - São Paulo', cep = '18075778'
 
 select * from produtos
 
