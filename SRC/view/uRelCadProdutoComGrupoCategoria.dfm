@@ -12,7 +12,7 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
   Font.Style = []
   TextHeight = 15
   object Relatorio: TRLReport
-    Left = 8
+    Left = 7
     Top = 8
     Width = 794
     Height = 1123
@@ -273,7 +273,7 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
           Text = ''
         end
         object RLDBText3: TRLDBText
-          Left = 465
+          Left = 433
           Top = 4
           Width = 67
           Height = 16
@@ -283,7 +283,7 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
         end
         object RLDBText4: TRLDBText
           Left = 626
-          Top = 6
+          Top = 4
           Width = 30
           Height = 16
           Alignment = taJustify
@@ -299,9 +299,9 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
         Height = 64
         BandType = btSummary
         object RLDBResult1: TRLDBResult
-          Left = 603
+          Left = 650
           Top = 14
-          Width = 106
+          Width = 22
           Height = 16
           Alignment = taRightJustify
           DataField = 'quantidade'
@@ -318,7 +318,7 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
           Pen.Width = 2
         end
         object RLLabel10: TRLLabel
-          Left = 375
+          Left = 429
           Top = 14
           Width = 221
           Height = 16
@@ -330,8 +330,20 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
           Font.Style = [fsBold]
           ParentFont = False
         end
+        object RLDBResult2: TRLDBResult
+          Left = 656
+          Top = 36
+          Width = 16
+          Height = 16
+          Alignment = taRightJustify
+          DataField = 'valor'
+          DataSource = dtProdutoGrupo
+          DisplayMask = '0.00'
+          Info = riAverage
+          Text = ''
+        end
         object RLLabel11: TRLLabel
-          Left = 408
+          Left = 429
           Top = 36
           Width = 188
           Height = 16
@@ -342,17 +354,6 @@ object fRelCadProdutoComGrupoCategoria: TfRelCadProdutoComGrupoCategoria
           Font.Name = 'Arial'
           Font.Style = [fsBold]
           ParentFont = False
-        end
-        object RLDBResult2: TRLDBResult
-          Left = 622
-          Top = 36
-          Width = 88
-          Height = 16
-          Alignment = taRightJustify
-          DataField = 'valor'
-          DataSource = dtProdutoGrupo
-          Info = riAverage
-          Text = ''
         end
       end
     end

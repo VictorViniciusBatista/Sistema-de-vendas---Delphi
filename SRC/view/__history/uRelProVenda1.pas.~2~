@@ -1,0 +1,28 @@
+unit uRelProVenda1;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Data.Win.ADODB;
+
+type
+  TfRelProVenda1 = class(TForm)
+    quVendas: TADOQuery;
+    dtVendas: TDataSource;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fRelProVenda1: TfRelProVenda1;
+
+implementation
+
+{$R *.dfm}
+
+uses uDM;
+
+end.

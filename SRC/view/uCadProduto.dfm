@@ -7957,7 +7957,7 @@ object fCadProduto: TfCadProduto
     Top = 0
     Width = 1102
     Height = 472
-    ActivePage = pgListagem
+    ActivePage = pgManutencao
     Align = alClient
     TabOrder = 1
     object pgListagem: TTabSheet

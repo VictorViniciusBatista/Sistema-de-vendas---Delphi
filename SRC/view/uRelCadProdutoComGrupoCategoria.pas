@@ -44,8 +44,8 @@ type
     RLDBResult1: TRLDBResult;
     RLDraw3: TRLDraw;
     RLLabel10: TRLLabel;
-    RLLabel11: TRLLabel;
     RLDBResult2: TRLDBResult;
+    RLLabel11: TRLLabel;
   private
     { Private declarations }
   public

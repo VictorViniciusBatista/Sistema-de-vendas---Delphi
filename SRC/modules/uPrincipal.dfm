@@ -13,6 +13,7 @@ object fPrincipal: TfPrincipal
   Menu = mmMenu
   Position = poScreenCenter
   OnCreate = FormCreate
+  OnShow = FormShow
   TextHeight = 15
   object pnlFundo: TPanel
     Left = 0
@@ -25,6 +26,38 @@ object fPrincipal: TfPrincipal
     ParentBackground = False
     TabOrder = 0
     OnClick = pnlFundoClick
+    object stPainel: TStatusBar
+      Left = 0
+      Top = 408
+      Width = 674
+      Height = 18
+      Panels = <
+        item
+          Alignment = taCenter
+          Text = 'Usu'#225'rio:'
+          Width = 70
+        end
+        item
+          Alignment = taCenter
+          Width = 70
+        end
+        item
+          Alignment = taCenter
+          Text = 'Data:'
+          Width = 70
+        end
+        item
+          Width = 70
+        end
+        item
+          Alignment = taCenter
+          Text = 'Hora:'
+          Width = 60
+        end
+        item
+          Width = 60
+        end>
+    end
   end
   object mmMenu: TMainMenu
     Left = 512
@@ -47,6 +80,17 @@ object fPrincipal: TfPrincipal
         OnClick = Produto1Click
       end
       object N2: TMenuItem
+        Caption = '-'
+      end
+      object Usurios1: TMenuItem
+        Caption = 'Usu'#225'rios'
+        OnClick = Usurios1Click
+      end
+      object Alterarsenha1: TMenuItem
+        Caption = 'Alterar senha'
+        OnClick = Alterarsenha1Click
+      end
+      object N6: TMenuItem
         Caption = '-'
       end
       object mnFechar: TMenuItem
@@ -94,7 +138,14 @@ object fPrincipal: TfPrincipal
       end
       object Vendapordata1: TMenuItem
         Caption = 'Venda por data'
+        OnClick = Vendapordata1Click
       end
     end
+  end
+  object tm: TTimer
+    Interval = 20
+    OnTimer = tmTimer
+    Left = 344
+    Top = 104
   end
 end

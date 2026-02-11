@@ -1,0 +1,74 @@
+object fSelecionarData: TfSelecionarData
+  Left = 0
+  Top = 0
+  BorderStyle = bsSizeToolWin
+  Caption = 'Selecionar data'
+  ClientHeight = 122
+  ClientWidth = 355
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  TextHeight = 15
+  object lblDataInicio: TLabel
+    Left = 8
+    Top = 8
+    Width = 72
+    Height = 17
+    Caption = 'Data in'#237'cio:'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -15
+    Font.Name = 'Arial'
+    Font.Style = []
+    ParentFont = False
+  end
+  object lblDTFim: TLabel
+    Left = 184
+    Top = 8
+    Width = 59
+    Height = 17
+    Caption = 'Data fim:'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -15
+    Font.Name = 'Arial'
+    Font.Style = []
+    ParentFont = False
+  end
+  object dtInicio: TDateEdit
+    Left = 8
+    Top = 31
+    Width = 145
+    Height = 24
+    DialogTitle = 'Selecione uma data'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = []
+    NumGlyphs = 2
+    ParentFont = False
+    CalendarStyle = csDialog
+    TabOrder = 0
+  end
+  object dtFim: TDateEdit
+    Left = 184
+    Top = 31
+    Width = 145
+    Height = 24
+    DialogTitle = 'Selecione uma data'
+    Font.Charset = ANSI_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = []
+    NumGlyphs = 2
+    ParentFont = False
+    CalendarStyle = csDialog
+    TabOrder = 1
+  end
+end

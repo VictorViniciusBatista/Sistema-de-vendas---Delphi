@@ -1,0 +1,24 @@
+unit uRelatorioVenda2;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs;
+
+type
+  TfRelatorioVenda2 = class(TForm)
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fRelatorioVenda2: TfRelatorioVenda2;
+
+implementation
+
+{$R *.dfm}
+
+end.

@@ -19,6 +19,7 @@ type
     ckCliente: TCheckBox;
     ckVendas: TCheckBox;
     ckItensVendas: TCheckBox;
+    ckUsuarios: TCheckBox;
   private
     { Private declarations }
   public

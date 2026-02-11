@@ -25,10 +25,6 @@ object fAtualizarDB: TfAtualizarDB
     Color = clAqua
     ParentBackground = False
     TabOrder = 0
-    ExplicitLeft = 312
-    ExplicitTop = 192
-    ExplicitWidth = 185
-    ExplicitHeight = 41
     object pnlConteudo: TPanel
       Left = 6
       Top = 6
@@ -41,8 +37,6 @@ object fAtualizarDB: TfAtualizarDB
       Enabled = False
       ParentBackground = False
       TabOrder = 0
-      ExplicitLeft = 12
-      ExplicitWidth = 692
       object imPrincipalSQL: TImage
         Left = -26
         Top = 6
@@ -615,6 +609,20 @@ object fAtualizarDB: TfAtualizarDB
         Font.Style = []
         ParentFont = False
         TabOrder = 5
+      end
+      object ckUsuarios: TCheckBox
+        Left = 288
+        Top = 226
+        Width = 169
+        Height = 17
+        Caption = 'Usu'#225'rios'
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -16
+        Font.Name = 'Arial Narrow'
+        Font.Style = []
+        ParentFont = False
+        TabOrder = 6
       end
     end
   end

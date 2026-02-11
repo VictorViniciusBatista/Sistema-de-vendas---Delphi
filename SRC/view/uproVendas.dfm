@@ -7971,10 +7971,9 @@ object fUproVendas: TfUproVendas
         Top = 0
         Width = 1105
         Height = 462
-        ActivePage = pgManutencao
+        ActivePage = pgListagem
         Align = alClient
         TabOrder = 0
-        ExplicitLeft = 9
         ExplicitTop = -5
         object pgListagem: TTabSheet
           Caption = 'Listagem'

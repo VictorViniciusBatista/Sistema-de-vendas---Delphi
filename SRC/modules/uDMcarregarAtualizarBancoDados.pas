@@ -12,6 +12,7 @@ type
     quItensVendas: TADOQuery;
     quCategorias: TADOQuery;
     quVendas: TADOQuery;
+    quUsuarios: TADOQuery;
   private
     { Private declarations }
   public

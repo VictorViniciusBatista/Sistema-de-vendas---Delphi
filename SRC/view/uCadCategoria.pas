@@ -149,7 +149,7 @@ begin
       begin
         Close;
         SQL.Text := 'INSERT INTO categorias (descricao) VALUES (' + QuotedStr(edtDescricao.Text) + ')';
-        ShowMessage(SQL.Text); // Debug: mostra SQL gerado
+       // ShowMessage(SQL.Text); // Debug: mostra SQL gerado
         ExecSQL;
         ShowMessage('Descrição foi salva com sucesso');
         edtDescricao.Text := '';

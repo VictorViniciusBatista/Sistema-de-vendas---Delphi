@@ -2,6 +2,12 @@ create database VendasOficial
 
 use VendasOficial
 
+select * from vendas
+
+select * from vendasItens
+
+select * from clientes
+
 --- reiniciar a contagem da tabela necessário deletar os dados da tabela primeiro
 --1° 
   delete vendasItens
@@ -12,13 +18,219 @@ use VendasOficial
   select * from vendas
   select * from produtos
 
+
+  SELECT 
+				
+
+  SELECT
+   vendas.id,
+   vendas.clienteID,
+   clientes.nome,
+   vendas.dataVenda,
+   vendas.totalVenda
+FROM vendas
+  INNER JOIN clientes ON clientes.id = vendas.clienteID
+where vendas.id = '1'
+ORDER BY vendas.DataVenda, vendas.clienteID
+
+
+SELECT
+  vendasItens.vendaID,
+  vendasItens.produtoId,
+  produtos.nome,
+  vendasItens.quantidade,
+  vendasItens.valorUnitario,
+  vendasItens.totalProduto
+FROM vendasItens
+  INNER JOIN produtos on produtos.id = vendasItens.produtoID
+WHERE vendasItens.vendaID = '1'
+ORDER BY vendasItens.produtoID
+
+
+SELECT 
+    v.id AS vendaID,
+    v.dataVenda,
+    v.totalVenda,
+    c.nome AS clienteNome,
+    vi.produtoID,
+    p.nome AS produtoNome,
+    vi.quantidade,
+    vi.valorUnitario,
+    vi.totalProduto
+FROM vendas v
+INNER JOIN clientes c ON c.id = v.clienteID
+INNER JOIN vendasItens vi ON vi.vendaID = v.id
+INNER JOIN produtos p ON p.id = vi.produtoID
+WHERE v.id = '1'
+ORDER BY vi.produtoID;
+
+ SELECT
+  v.id AS vendaID,
+  v.dataVenda,
+  v.totalVenda,
+  c.nome AS clienteNome,
+  vi.produtoID,
+  p.nome AS produtoNome,
+  vi.quantidade,
+  vi.valorUnitario,
+  vi.totalProduto
+  FROM vendas v
+  INNER JOIN clientes c ON c.id = v.clienteID
+  INNER JOIN vendasItens vi ON vi.vendaID = v.id
+  INNER JOIN produtos p ON p.id = vi.produtoID
+  WHERE v.id = 1
+  ORDER BY v.dataVenda, v.clienteID ,vi.produtoID
+
+ select * from vendas
+
+ select id from vendas order by id desc
+
+
+select * from produtos
+ SELECT
+  v.id AS vendaID,
+  v.dataVenda,
+  v.totalVenda,
+  c.nome AS clienteNome,
+  vi.produtoID,
+  p.nome AS produtoNome,
+  vi.quantidade,
+  vi.valorUnitario,
+  vi.totalProduto
+  FROM vendas v
+  INNER JOIN clientes c ON c.id = v.clienteID
+  INNER JOIN vendasItens vi ON vi.vendaID = v.id
+  INNER JOIN produtos p ON p.id = vi.produtoID
+  WHERE v.id = 1
+  ORDER BY v.dataVenda, v.clienteID ,vi.produtoID
+
+
+
+
+
+
+
+
   SELECT id as id FROM vendas WHERE vendaID = 1
+
+  SELECT 
+	pd.id, 
+	pd.nome,
+	pd.descricao, 
+	pd.valor, 
+	pd.quantidade, 
+	cat.descricao as DescricaoCategoria, 
+	cat.id
+  FROM produtos as pd 
+  left join categorias as cat on cat.id = pd.categoriaID
+  order by pd.categoriaID, pd.id
+
+  select
+  vendas.id,
+  vendas.clienteID,
+  clientes.nome, 
+  vendas.dataVenda, 
+  vendas.totalVenda
+  from vendas
+  inner join clientes on clientes.id = vendas.clienteID
+  where vendas.dataVenda between : DataInicio and DataFim
+  order by vendas.dataVenda, vendas.clienteID
+
+   select
+  vendas.id,
+  vendas.clienteID,
+  clientes.nome, 
+  vendas.dataVenda, 
+  vendas.totalVenda
+  from vendas
+  inner join clientes on clientes.id = vendas.clienteID
+
+
+  where vendas.dataVenda order by vendas.dataVenda, vendas.clienteID
+
+
+  select 
+	vendas.id, 
+	vendas.clienteID, 
+	clientes.nome, 
+	vendas.dataVenda, 
+	vendas.totalVenda
+  from vendas
+  inner join clientes on clientes.id = vendas.clienteID
+  where vendas.id =:vendaID; 
+
+
+  select * from vendas
+  
+  alter table vendas
+  add log varchar (100)
+
+  alter table vendas
+ drop column log
+
+ select
+ from vendasItens
+ inner join produtos on produtos.id = vendasItens.produtoID
+ where vendasItens.vendaID :=vendaID
+ order by vendasItens.produtoID
+
+
+ select 
+ from vendasItens
+ inner join produtos on produtos.id = vendasItens.produtoID
+ where vendasItens.id :=vendaID
+ order by vendasItens.produtoID
+
+
+  select
+  vendas.id,
+  vendas.clienteID,
+  clientes.nome, 
+  vendas.dataVenda, 
+  vendas.totalVenda
+  from vendas
+  inner join clientes on clientes.id = vendas.clienteID
+  where vendas.dataVenda between '27-01-2026' and '27-01-2026'
+  order by vendas.dataVenda, vendas.clienteID
+  
+
+
+  select * from vendas
+  select * from clientes
+
+
+    select
+  vendas.id,
+  vendas.clienteID,
+  clientes.nome, 
+  vendas.dataVenda, 
+  vendas.totalVenda
+  from vendas
+  inner join clientes on clientes.id = vendas.clienteID
+  order by vendas.dataVenda, vendas.clienteID 
+
+  select * from usuarios
+  SELECT * FROM usuarios
+
+
+
+
 -----------------------------------------------------------------------------------------------------------
 
-
-
-
 --- Tabelas criadas------
+
+IF OBJECT_ID ('usuarios') IS NULL
+BEGIN
+create table usuarios 
+(
+id int primary key identity (1,1), 
+nome varchar (100), 
+senha varchar (100),
+status varchar (10) -- 0 ativo, 1 inativo
+)
+END; 
+
+
 create table categorias
 (
 id int primary key identity (1,1), 
@@ -149,6 +361,8 @@ end
 
 -----Selects-------
 
+select * from usuarios where nome = 'vi' and senha = '123' 
+
 select
 	p.id, 
 	p.nome,
@@ -250,7 +464,18 @@ insert into clientes (nome, telefone) values ('Victor Vinicius dos Santos Batist
 insert into vendas (clienteID, dataVenda) values ('4', '2026-01-01 00:00:00.000')
 
 insert into produtos
+
+insert into usuarios (nome, senha, status) values ('vi', '123', 'ativo')
+
+select * from usuarios
 ---------------
+
+--- Alterar tabela -- 
+
+alter table usuarios 
+add inativo bit
+
+----
 
 
 ---- updates ------
@@ -263,11 +488,6 @@ update produtos set quantidade = 10 where id = 2
 
 update clientes set endereco = 'Rua azomar batista de carvalho 47', cidade = 'Sorocaba', estado = 'SP - São Paulo', cep = '18075778'
 
-select * from produtos
-
-select * from vendasItens
-
-select * from vendas
 
 
 

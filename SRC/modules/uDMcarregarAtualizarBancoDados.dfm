@@ -93,4 +93,21 @@ object DMcarregarAtualizarBancoDados: TDMcarregarAtualizarBancoDados
     Left = 256
     Top = 24
   end
+  object quUsuarios: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <>
+    SQL.Strings = (
+      'IF OBJECT_ID ('#39'usuarios'#39') IS NULL'
+      'BEGIN'
+      'create table usuarios '
+      '('
+      'id int primary key identity (1,1), '
+      'nome varchar (100), '
+      'senha varchar (100),'
+      'status bit'
+      ')'
+      'END; ')
+    Left = 32
+    Top = 112
+  end
 end

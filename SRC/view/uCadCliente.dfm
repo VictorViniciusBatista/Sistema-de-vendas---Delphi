@@ -1608,8 +1608,6 @@ object fCadCliente: TfCadCliente
         OnMouseEnter = btnNovoMouseEnter
         OnMouseLeave = btnNovoMouseLeave
         ExplicitLeft = 0
-        ExplicitTop = 2
-        ExplicitHeight = 110
       end
     end
     object pnlEspaco: TPanel
@@ -7961,9 +7959,10 @@ object fCadCliente: TfCadCliente
     Top = 0
     Width = 1102
     Height = 472
-    ActivePage = pgListagem
+    ActivePage = pgManutencao
     Align = alClient
     TabOrder = 1
+    ExplicitTop = -1
     object pgListagem: TTabSheet
       Caption = 'Listagem'
       object dgLista: TDBGrid

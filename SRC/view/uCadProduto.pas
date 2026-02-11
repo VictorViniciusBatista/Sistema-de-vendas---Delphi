@@ -157,8 +157,15 @@ end;
 ------------------------------------------------------------------------------}
 procedure TfCadProduto.btnCancelar1Click(Sender: TObject);
 begin
-  controlarBotoes(btnNovo, btnAlterar, btnCancelar, btnGravar,
-                  btnNavegador, pgLista, true);
+  controlarBotoes(btnNovo, btnAlterar, btnCancelar, btnGravar,btnNavegador, pgLista, true);
+
+  edtID1.Text           := '';
+  edtNome.Text          := '';
+  cbCategoria.ItemIndex := -1;
+  mmDescricao.Text      := '';
+  edtValor.Text         := '';
+  edtQuantidade.Text    := '';
+
   controlarIndiceTab(pgLista, 0);
 end;
 

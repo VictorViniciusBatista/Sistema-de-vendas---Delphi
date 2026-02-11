@@ -11,7 +11,7 @@ uses
   Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   Vcl.Menus, Vcl.ExtCtrls,
   // Unidade responsável pela tela de atualização do banco
-  uAtualizarDB;   // Necessário para que a procedure atualizarBancoDados funcione
+  uAtualizarDB, Vcl.ComCtrls, Vcl.StdCtrls;   // Necessário para que a procedure atualizarBancoDados funcione
 
 type
   // Classe principal do formulário
@@ -40,6 +40,11 @@ type
     N5: TMenuItem;
     Fichacliente1: TMenuItem;
     produtoporcateegoria1: TMenuItem;
+    Usurios1: TMenuItem;
+    N6: TMenuItem;
+    stPainel: TStatusBar;
+    tm: TTimer;
+    Alterarsenha1: TMenuItem;
 
     // Eventos dos menus e do formulário
     procedure mnFecharClick(Sender: TObject);      // Fecha a aplicação
@@ -53,12 +58,20 @@ type
     procedure Clienters1Click(Sender: TObject);
     procedure Fichacliente1Click(Sender: TObject);
     procedure Produto2Click(Sender: TObject);
-    procedure produtoporcateegoria1Click(Sender: TObject);       // Abre tela de vendas
+    procedure produtoporcateegoria1Click(Sender: TObject);
+    procedure Vendapordata1Click(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure Usurios1Click(Sender: TObject);
+    procedure tmTimer(Sender: TObject);
+    procedure Alterarsenha1Click(Sender: TObject);       // Abre tela de vendas
   private
     // Procedure responsável por atualizar dados do banco
     procedure atualizarBancoDados(aForm: TfAtualizarDB);
     { Private declarations }
   public
+
+var
+ usuario, senhaLogado : string;
     { Public declarations }
   end;
 
@@ -74,13 +87,22 @@ uses
   uModelo, uCadCategoria, uCadCliente, uCadProduto, uDM,
   uDMcarregarAtualizarBancoDados, uproVendas, uRelatorioCategoria,
   uRelatorioCliente, uFichaCliente, uFichaCliente2, uRelCadProduto,
-  uRelCadProdutoComGrupoCategoria;
+  uRelCadProdutoComGrupoCategoria, uSelecionarData, fRelatorioVendasPorData,
+  uTelaLogin, uCadastroUsuarios, uAlterarSenha;
 
 {------------------------------------------------------------------------------
   Procedure: atualizarBancoDados
   Objetivo : Executa a atualização das tabelas principais do banco de dados
              e marca os "checks" na tela de atualização.
 ------------------------------------------------------------------------------}
+procedure TfPrincipal.Alterarsenha1Click(Sender: TObject);
+begin
+  fAlterarSenha := TfAlterarSenha.Create(self);
+  fAlterarSenha.ShowModal;
+  fAlterarSenha.Release;
+
+end;
+
 procedure TfPrincipal.atualizarBancoDados(aForm: TfAtualizarDB);
 begin
   // Conexão inicial
@@ -114,6 +136,12 @@ begin
   // Atualiza itens de vendas
   DMcarregarAtualizarBancoDados.quItensVendas.ExecSQL;
   aForm.ckItensVendas.Checked := true;
+  aForm.Refresh;
+  Sleep(200);
+
+  // atualiza itens da tabela usuários
+  DMcarregarAtualizarBancoDados.quUsuarios.ExecSQL;
+  aForm.ckUsuarios.Checked := true;
   aForm.Refresh;
   Sleep(200);
 end;
@@ -181,6 +209,24 @@ begin
   fAtualizarDB.Free;                            // Libera memória
 end;
 
+procedure TfPrincipal.FormShow(Sender: TObject);
+begin
+   // criar a tela de login primeiro
+   fTelaLogin := TfTelaLogin.Create(self);
+   fTelaLogin.ShowModal;
+   fTelaLogin.Release;
+   //-------------------------------------
+
+   // demonstrar usuário logado
+   stPainel.Panels[1].Text := usuario;
+   //------------------------------------
+
+   //pegar data
+   stPainel.Panels[3].Text := DateToStr(Now);
+   //----------------------------------------------
+
+end;
+
 {------------------------------------------------------------------------------
   Evento: mnFecharClick
   Objetivo : Fecha a aplicação.
@@ -220,10 +266,35 @@ begin
   fRelCadProdutoComGrupoCategoria.Release;
 end;
 
+procedure TfPrincipal.tmTimer(Sender: TObject);
+begin
+
+   //pegar a hora
+   stPainel.Panels[5].Text := TimeToStr(now);
+   //-----------------------------------------
+end;
+
+procedure TfPrincipal.Usurios1Click(Sender: TObject);
+begin
+  fCadastroUsuarios := TfCadastroUsuarios.Create(self);
+  fCadastroUsuarios.ShowModal;
+  fCadastroUsuarios.Release;
+end;
+
 {------------------------------------------------------------------------------
   Evento: Vendas1Click
   Objetivo : Abre a tela de vendas.
 ------------------------------------------------------------------------------}
+procedure TfPrincipal.Vendapordata1Click(Sender: TObject);
+begin
+  try
+    fSelecionarData := TfSelecionarData.Create(self);
+    fSelecionarData.ShowModal;
+  finally
+     fSelecionarData.Release;
+  end;
+end;
+
 procedure TfPrincipal.Vendas1Click(Sender: TObject);
 begin
   fUproVendas := TfUproVendas.Create(self);  // Cria o formulário de vendas

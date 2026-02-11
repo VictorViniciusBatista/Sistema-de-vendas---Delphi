@@ -1,0 +1,50 @@
+object fRelProVenda1: TfRelProVenda1
+  Left = 0
+  Top = 0
+  Caption = 'Relat'#243'rio pro venda'
+  ClientHeight = 441
+  ClientWidth = 624
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object quVendas: TADOQuery
+    Connection = DM.adConexao
+    Parameters = <
+      item
+        Name = 'id'
+        Attributes = [paSigned]
+        DataType = ftInteger
+        Precision = 10
+        Size = 4
+        Value = Null
+      end>
+    SQL.Strings = (
+      'SELECT'
+      '  v.id AS vendaID,'
+      '  v.dataVenda,'
+      '  v.totalVenda,'
+      '  c.nome AS clienteNome,'
+      '  vi.produtoID,'
+      '  p.nome AS produtoNome,'
+      '  vi.quantidade,'
+      '  vi.valorUnitario,'
+      '  vi.totalProduto'
+      '  FROM vendas v'
+      '  INNER JOIN clientes c ON c.id = v.clienteID'
+      '  INNER JOIN vendasItens vi ON vi.vendaID = v.id'
+      '  INNER JOIN produtos p ON p.id = vi.produtoID'
+      '  WHERE v.id =:id'
+      '  ORDER BY vi.produtoID')
+    Left = 400
+    Top = 232
+  end
+  object dtVendas: TDataSource
+    DataSet = quVendas
+    Left = 472
+    Top = 232
+  end
+end

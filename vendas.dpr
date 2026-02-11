@@ -17,7 +17,15 @@ uses
   uFichaCliente in 'SRC\view\uFichaCliente.pas' {fFichaCliente},
   uFichaCliente2 in 'SRC\view\uFichaCliente2.pas' {fFichaCliente2},
   uRelCadProduto in 'SRC\view\uRelCadProduto.pas' {fRelCadProduto},
-  uRelCadProdutoComGrupoCategoria in 'SRC\view\uRelCadProdutoComGrupoCategoria.pas' {fRelCadProdutoComGrupoCategoria};
+  uRelCadProdutoComGrupoCategoria in 'SRC\view\uRelCadProdutoComGrupoCategoria.pas' {fRelCadProdutoComGrupoCategoria},
+  uSelecionarData in 'SRC\view\uSelecionarData.pas' {fSelecionarData},
+  fRelatorioVendasPorData in 'SRC\view\fRelatorioVendasPorData.pas' {fVendasPorData},
+  uRelProVenda in 'SRC\view\uRelProVenda.pas' {fRelProVenda},
+  uRelatorioVenda2 in 'SRC\view\uRelatorioVenda2.pas' {fRelatorioVenda2},
+  uRelProVenda1 in 'SRC\view\uRelProVenda1.pas' {fRelProVenda1},
+  uTelaLogin in 'SRC\view\uTelaLogin.pas' {fTelaLogin},
+  uCadastroUsuarios in 'SRC\view\uCadastroUsuarios.pas' {fCadastroUsuarios},
+  uAlterarSenha in 'SRC\view\uAlterarSenha.pas' {fAlterarSenha};
 
 {$R *.res}
 

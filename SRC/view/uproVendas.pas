@@ -166,7 +166,7 @@ implementation
 
 {$R *.dfm}
 
-uses uDM, uDMBaseVendas, uDMcarregarAtualizarBancoDados;
+uses uDM, uDMBaseVendas, uDMcarregarAtualizarBancoDados, uRelProVenda1;
 
 { TfUproVendas }
 
@@ -330,7 +330,7 @@ begin
 
   est := StrToIntDef(estoque, 0);
   qtd := StrToIntDef(edtQuantidadeTemp.Text, 0);
-  ShowMessage(IntToStr(qtd));
+  //ShowMessage(IntToStr(qtd));
 
   // Valida se quantidade solicitada é maior que estoque disponível
   if qtd = 0 then
@@ -359,8 +359,8 @@ end;
 
 procedure TfUproVendas.btnGravarClick(Sender: TObject);
 var
-  i, id : integer;
-  idProduto, quantidadeEstoque : string;
+  i, id, idProVenda : integer;
+  idProduto, quantidadeEstoque: string;
   quantidadeAtual, quantidadeSair, quantidadeNova  : integer;
 begin
   quantidadeAtual := 0;
@@ -378,9 +378,6 @@ begin
     if MessageDlg('Deseja criar um pedido de venda do cliente: ' + cbCliente.Text + '?', mtWarning, [mbNo, mbYes], 0) = mrYes then
     begin
 
-       //ShowMessage(edtValorTotalVenda.Text);
-      //ShowMessage(edtValorTotalVenda1.Text);
-
       if edtID.Text = '' then
       begin
         if edtValorTotalVenda.Text = '' then
@@ -393,7 +390,6 @@ begin
             TusrItens(cbCliente.Items.Objects[cbCliente.ItemIndex]).id       + ', ' +
             QuotedStr(DateToStr(dtVenda.Date))                               + ') ' ;
             ExecSQL;
-
             close;
             sql.Text := 'SELECT MAX(id) AS id FROM vendas';
             open;
@@ -462,7 +458,6 @@ begin
               end;
             end;
             //atualizar saldo do banco Fim
-
             ShowMessage('Novo pedido de venda foi criado');
             cbCliente.ItemIndex     := -1;
             edtValorTotalVenda.Text := '';
@@ -558,6 +553,26 @@ begin
           end;
          end;
         end;
+
+     with quItens do
+     begin
+       close;
+       sql.Text := 'SELECT id FROM vendas ORDER BY id DESC';
+       open;
+       idProVenda := FieldByName('id').AsInteger;
+     end;
+
+
+      // Gerar Relatório da venda após alterar o pedido de venda
+      with fRelProVenda1 do
+      begin
+        fRelProVenda1 := TfRelProVenda1.Create(self);
+          quVendas.Close;
+          quVendas.Parameters.ParamByName('id').Value := idProVenda;
+          quVendas.Open;
+        fRelProVenda1.relatorio.PreviewModal;
+        fRelProVenda1.Release;
+      end;
 
     end
     else
@@ -661,7 +676,6 @@ begin
               end;
             end;
             //atualizar saldo do banco Fim
-
           ShowMessage('Pedido de compra alterado');
           cbCliente.ItemIndex     := -1;
           edtValorTotalVenda.Text := '';
@@ -763,6 +777,18 @@ begin
           pegaDados;
         end;
       end;
+
+      // Gerar Relatório da venda após alterar o pedido de venda
+      with fRelProVenda1 do
+      begin
+        fRelProVenda1 := TfRelProVenda1.Create(self);
+         quVendas.Close;
+         quVendas.Parameters.ParamByName('id').Value := StrToInt(edtID.Text);
+         quVendas.Open;
+        fRelProVenda1.relatorio.PreviewModal;
+        fRelProVenda1.Release;
+      end;
+
     end
     else
     begin

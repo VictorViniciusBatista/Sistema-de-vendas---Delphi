@@ -192,6 +192,38 @@
             <Form>fRelCadProdutoComGrupoCategoria</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="SRC\view\uSelecionarData.pas">
+            <Form>fSelecionarData</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\fRelatorioVendasPorData.pas">
+            <Form>fVendasPorData</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uRelProVenda.pas">
+            <Form>fRelProVenda</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uRelatorioVenda2.pas">
+            <Form>fRelatorioVenda2</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uRelProVenda1.pas">
+            <Form>fRelProVenda1</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uTelaLogin.pas">
+            <Form>fTelaLogin</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uCadastroUsuarios.pas">
+            <Form>fCadastroUsuarios</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="SRC\view\uAlterarSenha.pas">
+            <Form>fAlterarSenha</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

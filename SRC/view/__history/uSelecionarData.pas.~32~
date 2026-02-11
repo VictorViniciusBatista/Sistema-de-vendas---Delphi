@@ -1,0 +1,90 @@
+unit uSelecionarData;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Mask, RxToolEdit, System.DateUtils,
+  Vcl.Buttons;
+
+type
+  TfSelecionarData = class(TForm)
+    lblDataInicio: TLabel;
+    dtInicio: TDateEdit;
+    lblDTFim: TLabel;
+    dtFim: TDateEdit;
+    btnOk: TSpeedButton;
+    procedure btnOkClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+   var dataInicio, dataFim : TDateTime;
+    { Public declarations }
+  end;
+
+var
+  fSelecionarData: TfSelecionarData;
+
+implementation
+
+{$R *.dfm}
+
+uses fRelatorioVendasPorData;
+
+procedure TfSelecionarData.btnOkClick(Sender: TObject);
+begin
+  if (dtFim.Date) < (dtInicio.Date) then
+  raise Exception.Create('Data final não pode ser maior que a data início');
+
+  if (dtFim.Date = 0) or (dtInicio.date = 0) then
+  raise Exception.Create('Data inical ou final são campos obrigatórios');
+
+  dataInicio := dtInicio.Date;
+  dataFim    := dtFim.Date;
+
+  with fVendasPorData do
+  begin
+    dtInicio := dataInicio;
+    dtFim2   := dataFim;
+    ShowMessage(DateToStr(dtInicio));
+    ShowMessage(DateToStr(dataFim));
+
+    with quDataVendas do
+    begin
+      close;
+      sql.Text :=
+      'SELECT                                                       ' +
+      '  vendas.id,                                                 ' +
+      '  vendas.clienteID,                                          ' +
+      '  clientes.nome,                                             ' +
+      '  vendas.dataVenda,                                          ' +
+      '  vendas.totalVenda                                          ' +
+      ' FROM vendas                                                       ' +
+      ' INNER JOIN clientes on clientes.id = vendas.clienteID             ' +
+      ' WHERE vendas.DataVenda BETWEEN ' + QuotedStr(DateToStr(dataInicio)) + ' AND ' + QuotedStr(DateToStr(dataFim)) +
+      ' ORDER BY vendas.DataVenda, vendas.clienteID'
+      ;
+      ShowMessage(sql.Text);
+      open;
+    end;
+
+    fVendasPorData := TfVendasPorData.Create(self);
+    fVendasPorData.relatorio.PreviewModal;
+
+  end;
+
+//  ShowMessage('a');
+//  ShowMessage(DateToStr(dataInicio));
+//  ShowMessage(DateToStr(dataFim));
+//  ShowMessage('b');
+//  close;
+end;
+
+procedure TfSelecionarData.FormShow(Sender: TObject);
+begin
+  dtInicio.Date := StartOfTheMonth(date);
+  dtFim.Date    := EndOfTheMonth(date);
+end;
+
+end.
